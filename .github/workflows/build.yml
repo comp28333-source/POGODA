@@ -1,0 +1,233 @@
+name: Build GPOGODA APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Cordova globally
+        run: npm install -g cordova
+
+      - name: Restore persistent debug keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$KEYSTORE_B64" | tr -d '\n\r ' | base64 -d > ~/.android/debug.keystore
+          fi
+
+      - name: Create Cordova project and build APK
+        run: |
+          cordova create my-app my.gpogoda.app gPogoda
+          cd my-app
+          RUN_NUM=${{ github.run_number }}
+          VERSION_CODE=$((10000 + RUN_NUM))
+          sed -i "s/version=\"1.0.0\"/version=\"1.0.${RUN_NUM}\" android-versionCode=\"${VERSION_CODE}\"/" config.xml
+          cordova platform add android
+          cp ../index.html www/index.html
+
+          mkdir -p platforms/android/app/src/main/java/my/gpogoda/app
+          cat << 'EOF' > platforms/android/app/src/main/java/my/gpogoda/app/MainActivity.java
+          package my.gpogoda.app;
+
+          import android.app.Activity;
+          import android.content.ContentResolver;
+          import android.content.ContentValues;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+          import android.widget.Toast;
+
+          import org.apache.cordova.*;
+
+          import java.io.IOException;
+          import java.io.OutputStream;
+          import java.nio.charset.StandardCharsets;
+
+          public class MainActivity extends CordovaActivity {
+              private static final int REQ_SAVE_DOC = 9482;
+              private String pendingSaveContent = null;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  Bundle extras = getIntent().getExtras();
+                  if (extras != null && extras.getBoolean("cdvStartInBackground", false)) {
+                      moveTaskToBack(true);
+                  }
+
+                  init();
+                  if (appView != null && appView.getView() instanceof WebView) {
+                      WebView webView = (WebView) appView.getView();
+                      webView.addJavascriptInterface(new AndroidExporter(), "AndroidExporter");
+                  }
+
+                  loadUrl(launchUrl);
+              }
+
+              private String sanitizeFilename(String filename) {
+                  if (filename == null || filename.trim().isEmpty()) {
+                      return "menu-backup.json";
+                  }
+                  String clean = filename.trim().replaceAll("[\\\\/:*?\"<>|]", "_");
+                  if (!clean.toLowerCase().endsWith(".json")) {
+                      clean += ".json";
+                  }
+                  return clean;
+              }
+
+              private void notifyWebSave(final boolean ok, final String message) {
+                  if (appView != null && appView.getView() instanceof WebView) {
+                      final WebView webView = (WebView) appView.getView();
+                      final String safeMsg = message == null ? "" : message
+                          .replace("\\", "\\\\")
+                          .replace("'", "\\'")
+                          .replace("\n", " ")
+                          .replace("\r", "");
+                      webView.post(() -> webView.evaluateJavascript(
+                          "window.__onAndroidSaveDone && window.__onAndroidSaveDone(" + ok + ", '" + safeMsg + "');",
+                          null
+                      ));
+                  }
+              }
+
+              public class AndroidExporter {
+                  @JavascriptInterface
+                  public String saveToDownloads(String filename, String content) {
+                      final String safeName = sanitizeFilename(filename);
+                      final String data = content == null ? "" : content;
+
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                          Uri uri = null;
+                          try {
+                              ContentValues values = new ContentValues();
+                              values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                              values.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                              values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                              values.put(MediaStore.Downloads.IS_PENDING, 1);
+
+                              ContentResolver resolver = getContentResolver();
+                              uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                              if (uri != null) {
+                                  try (OutputStream os = resolver.openOutputStream(uri)) {
+                                      if (os == null) {
+                                          throw new IOException("OutputStream is null");
+                                      }
+                                      os.write(data.getBytes(StandardCharsets.UTF_8));
+                                      os.flush();
+                                  }
+                                  values.clear();
+                                  values.put(MediaStore.Downloads.IS_PENDING, 0);
+                                  resolver.update(uri, values, null, null);
+                                  return "OK:" + safeName;
+                              }
+                          } catch (Exception e) {
+                              if (uri != null) {
+                                  try { getContentResolver().delete(uri, null, null); } catch (Exception ignored) {}
+                              }
+                          }
+                      }
+
+                      saveWithPicker(safeName, data);
+                      return "PICKER";
+                  }
+
+                  @JavascriptInterface
+                  public void saveWithPicker(String filename, String content) {
+                      final String safeName = sanitizeFilename(filename);
+                      pendingSaveContent = content == null ? "" : content;
+                      runOnUiThread(() -> {
+                          try {
+                              Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                              intent.addCategory(Intent.CATEGORY_OPENABLE);
+                              intent.setType("application/json");
+                              intent.putExtra(Intent.EXTRA_TITLE, safeName);
+                              startActivityForResult(intent, REQ_SAVE_DOC);
+                          } catch (Exception e) {
+                              pendingSaveContent = null;
+                              Toast.makeText(MainActivity.this, "Ошибка: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                              notifyWebSave(false, e.getMessage());
+                          }
+                      });
+                  }
+              }
+
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+                  super.onActivityResult(requestCode, resultCode, data);
+                  if (requestCode == REQ_SAVE_DOC) {
+                      final String content = pendingSaveContent;
+                      pendingSaveContent = null;
+                      if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null && content != null) {
+                          Uri uri = data.getData();
+                          try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+                              if (os != null) {
+                                  os.write(content.getBytes(StandardCharsets.UTF_8));
+                                  os.flush();
+                                  notifyWebSave(true, "Файл сохранён");
+                                  return;
+                              }
+                          } catch (Exception e) {
+                              notifyWebSave(false, e.getMessage());
+                              return;
+                          }
+                      }
+                      if (resultCode != Activity.RESULT_CANCELED) {
+                          notifyWebSave(false, "Не удалось сохранить файл");
+                      }
+                  }
+              }
+          }
+          EOF
+
+          mkdir -p res/screen/android
+          node -e '
+            const fs = require("fs");
+            const png1x1Transparent = Buffer.from(
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkAAIAAAoAAv/lxKUAAAAASUVORK5CYII=",
+              "base64"
+            );
+            fs.writeFileSync("res/screen/android/transparent.png", png1x1Transparent);
+          '
+
+          if [ -f "../icon.png" ]; then
+            cp ../icon.png icon.png
+            sed -i '/<\/widget>/i \    <icon src="icon.png" />' config.xml
+          fi
+
+          sed -i '/<\/widget>/i \    <preference name="SplashScreenDelay" value="0" />' config.xml
+          sed -i '/<\/widget>/i \    <platform name="android"><preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/android/transparent.png" /><preference name="AndroidWindowSplashScreenBackground" value="#212730" /></platform>' config.xml
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' platforms/android/app/src/main/AndroidManifest.xml
+
+          cordova build android
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpogoda-apk
+          path: my-app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
