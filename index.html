@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Погода UA и Фазы Луны</title>
+  <title>Погода UA та Фази Місяця</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -103,6 +103,7 @@
         inset -2px -2px 5px var(--shadow-light, rgba(255, 255, 255, 0.05));
     }
 
+    /* Головні вкладки */
     .main-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -145,6 +146,7 @@
       display: flex;
     }
 
+    /* Панель вибору міста */
     .top-bar {
       display: flex;
       align-items: center;
@@ -155,9 +157,9 @@
 
     .city-trigger {
       flex: 1;
-      min-width: 175px;
+      min-width: 190px;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 10px 12px;
       text-align: left;
     }
 
@@ -194,15 +196,15 @@
       display: flex;
       gap: 6px;
       align-items: center;
-      flex-wrap: wrap;
     }
 
     .icon-btn {
-      padding: 8px 10px;
-      font-size: 12.5px;
-      min-height: 40px;
+      padding: 10px 11px;
+      font-size: 13px;
+      min-height: 42px;
     }
 
+    /* Смуга обраних міст */
     .fav-cities-bar {
       display: flex;
       gap: 6px;
@@ -220,217 +222,7 @@
       flex-shrink: 0;
     }
 
-    .widget-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: calc(var(--radius, 12px) * 1.45);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .widget-card.bg-stars {
-      background:
-        radial-gradient(1.2px 1.2px at 14% 22%, rgba(255,255,255,0.85), transparent 60%),
-        radial-gradient(1.5px 1.5px at 28% 68%, rgba(180,215,255,0.7), transparent 60%),
-        radial-gradient(1px 1px at 42% 15%, rgba(255,255,255,0.75), transparent 60%),
-        radial-gradient(1.6px 1.6px at 56% 42%, rgba(147,197,253,0.65), transparent 60%),
-        radial-gradient(1.2px 1.2px at 72% 18%, rgba(255,255,255,0.85), transparent 60%),
-        radial-gradient(1.5px 1.5px at 84% 62%, rgba(191,219,254,0.75), transparent 60%),
-        radial-gradient(1px 1px at 91% 28%, rgba(255,255,255,0.8), transparent 60%),
-        radial-gradient(1.3px 1.3px at 8% 82%, rgba(255,255,255,0.6), transparent 60%),
-        radial-gradient(1.2px 1.2px at 36% 88%, rgba(147,197,253,0.55), transparent 60%),
-        radial-gradient(1.4px 1.4px at 64% 78%, rgba(255,255,255,0.7), transparent 60%),
-        radial-gradient(circle at 18% 35%, rgba(37, 99, 235, 0.22), transparent 52%),
-        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, 0.16), transparent 48%),
-        linear-gradient(180deg, #161d29 0%, #10141c 58%, #0d1118 100%);
-      color: #f8fafc;
-    }
-
-    .widget-card.bg-theme {
-      background: linear-gradient(180deg, var(--surface-alt, #262d39) 0%, var(--surface, #202630) 100%);
-      color: var(--text, #eef2f7);
-      border-color: var(--border-subtle, rgba(255, 255, 255, 0.08));
-    }
-
-    .widget-header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      gap: 8px;
-    }
-
-    .widget-card.bg-theme .widget-header {
-      background: color-mix(in srgb, var(--text, #eef2f7) 7%, transparent);
-      border-bottom-color: var(--border-subtle, rgba(255, 255, 255, 0.08));
-    }
-
-    .widget-head-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .widget-bg-toggle {
-      background: rgba(0, 0, 0, 0.22);
-      color: inherit;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      opacity: 0.85;
-      box-shadow: none;
-    }
-
-    .widget-city-name {
-      font-size: 17px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 200px;
-    }
-
-    .widget-head-minmax {
-      text-align: right;
-      font-size: 15px;
-      font-weight: 500;
-      opacity: 0.92;
-      white-space: nowrap;
-    }
-
-    .widget-body {
-      display: grid;
-      grid-template-columns: 1.08fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px 12px;
-    }
-
-    .widget-col-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .widget-date {
-      font-size: clamp(13px, 3.2vw, 17px);
-      font-weight: 400;
-      opacity: 0.92;
-      white-space: nowrap;
-    }
-
-    .widget-clock {
-      font-size: clamp(36px, 9.5vw, 52px);
-      font-weight: 300;
-      line-height: 1.04;
-      letter-spacing: -1px;
-      font-variant-numeric: tabular-nums;
-      margin: 2px 0 4px;
-    }
-
-    .widget-humidity {
-      font-size: clamp(12.5px, 3vw, 15px);
-      opacity: 0.9;
-    }
-
-    .widget-col-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 0 4px;
-    }
-
-    .widget-cur-temp {
-      font-size: clamp(19px, 4.6vw, 24px);
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .widget-col-right {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
-      font-size: clamp(12.5px, 3vw, 15px);
-      justify-self: end;
-    }
-
-    .widget-cond {
-      font-size: clamp(14px, 3.5vw, 17px);
-      font-weight: 700;
-    }
-
-    .widget-divider {
-      height: 1px;
-      margin: 0 14px;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .widget-card.bg-theme .widget-divider {
-      background: var(--border-subtle, rgba(255, 255, 255, 0.14));
-    }
-
-    .widget-5days {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      padding: 10px 8px 12px;
-    }
-
-    .widget-day-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 2px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .widget-day-col:hover,
-    .widget-day-col.active {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .widget-day-lbl {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .widget-day-temps {
-      font-size: clamp(11.5px, 2.8vw, 13.5px);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .widget-extra-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 0 14px 12px;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      opacity: 0.9;
-    }
-
+    /* Картка поточної погоди */
     .hero-weather {
       display: flex;
       flex-direction: column;
@@ -491,6 +283,7 @@
       opacity: 0.85;
     }
 
+    /* Бейджі статусів */
     .badges-row {
       display: flex;
       flex-wrap: wrap;
@@ -526,6 +319,7 @@
       border-color: color-mix(in srgb, var(--accent, #007aff) 38%, transparent);
     }
 
+    /* Сітка детальних метрик */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -566,6 +360,7 @@
       line-height: 1.25;
     }
 
+    /* Дуга сходу/заходу сонця */
     .sun-arc-box {
       padding: 10px 12px;
       display: grid;
@@ -599,6 +394,7 @@
       gap: 2px;
     }
 
+    /* Перемикач режиму часу */
     .range-switcher {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -611,6 +407,7 @@
       font-weight: 700;
     }
 
+    /* Смуга вибору дня для погодинного прогнозу */
     .day-pills-bar {
       display: flex;
       gap: 6px;
@@ -627,6 +424,7 @@
       flex-shrink: 0;
     }
 
+    /* Графік температури та опадів */
     .chart-wrap {
       padding: 12px 10px 8px;
       overflow-x: auto;
@@ -640,10 +438,9 @@
       color: var(--text-muted, #8d99ab);
       margin-bottom: 6px;
       padding: 0 4px;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
+    /* Список погодинної погоди */
     .hourly-list {
       display: flex;
       flex-direction: column;
@@ -665,7 +462,7 @@
 
     .hour-main {
       display: grid;
-      grid-template-columns: 50px 34px 1fr auto auto;
+      grid-template-columns: 48px 34px 1fr auto auto;
       align-items: center;
       gap: 8px;
     }
@@ -676,8 +473,8 @@
     }
 
     .hour-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -762,6 +559,7 @@
       font-weight: 700;
     }
 
+    /* Прогноз на 5 і 10 днів */
     .daily-list {
       display: flex;
       flex-direction: column;
@@ -778,7 +576,7 @@
 
     .day-main {
       display: grid;
-      grid-template-columns: 88px 34px 46px 1fr;
+      grid-template-columns: 88px 32px 46px 1fr;
       align-items: center;
       gap: 8px;
     }
@@ -863,6 +661,7 @@
       font-size: 12px;
     }
 
+    /* Стрілка напрямку вітру */
     .wind-arrow {
       width: 14px;
       height: 14px;
@@ -871,6 +670,7 @@
       color: var(--accent, #007aff);
     }
 
+    /* Вкладка ФАЗИ МІСЯЦЯ */
     .moon-controls {
       display: flex;
       flex-direction: column;
@@ -936,7 +736,12 @@
       color: var(--accent, #007aff);
     }
 
-    .moon-meta-grid,
+    .moon-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
     .moon-next-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -975,6 +780,7 @@
       color: var(--text-muted, #8d99ab);
     }
 
+    /* Модальне вікно вибору міста України */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1087,7 +893,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
     @media (max-width: 520px) {
@@ -1095,11 +900,11 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .hour-main {
-        grid-template-columns: 46px 30px 1fr auto auto;
+        grid-template-columns: 44px 28px 1fr auto auto;
         gap: 6px;
       }
       .day-main {
-        grid-template-columns: 74px 30px 40px 1fr;
+        grid-template-columns: 74px 28px 40px 1fr;
         gap: 6px;
       }
       .hero-temp {
@@ -1109,24 +914,19 @@
       .day-details-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .widget-body {
-        padding: 12px 10px 10px;
-        gap: 6px;
-      }
-      .widget-header {
-        padding: 6px 10px;
-      }
     }
   </style>
 </head>
 
 <body>
   <div class="app-wrap">
-    <nav class="neu-card main-tabs" aria-label="Разделы">
+    <!-- Головні вкладки -->
+    <nav class="neu-card main-tabs" aria-label="Розділи">
       <button type="button" class="main-tab-btn active" data-main-tab="weather">🌤 Погода (UA)</button>
-      <button type="button" class="main-tab-btn" data-main-tab="moon">🌙 Фазы Луны</button>
+      <button type="button" class="main-tab-btn" data-main-tab="moon">🌙 Фази Місяця</button>
     </nav>
 
+    <!-- ================= ВКЛАДКА ПОГОДА ================= -->
     <section class="tab-view active" id="view-weather">
       <div class="neu-card" style="display:flex; flex-direction:column; gap:10px;">
         <div class="top-bar">
@@ -1134,18 +934,17 @@
             <span class="city-trigger-main">
               <span>🇺🇦</span>
               <span class="city-trigger-text">
-                <span class="city-trigger-name" id="cur-city-name">Киев</span>
-                <span class="city-trigger-sub" id="cur-city-sub">г. Киев • 50.45°N, 30.52°E</span>
+                <span class="city-trigger-name" id="cur-city-name">Київ</span>
+                <span class="city-trigger-sub" id="cur-city-sub">м. Київ • 50.45°N, 30.52°E</span>
               </span>
             </span>
-            <span style="font-size:12px; opacity:0.75;">▼ Изменить</span>
+            <span style="font-size:12px; opacity:0.75;">▼ Змінити</span>
           </button>
 
           <div class="top-actions">
-            <button type="button" class="w-btn icon-btn" id="btn-toggle-view-style" title="Переключить вид (Виджет / Подробно)">◫ Виджет</button>
-            <button type="button" class="w-btn icon-btn" id="btn-toggle-units" title="Переключить единицы (м/с, гПа ↔ м/с, мм рт.ст. ↔ км/ч, гПа)">м/с • гПа</button>
-            <button type="button" class="w-btn icon-btn" id="btn-refresh-weather" title="Обновить прогноз">↻</button>
-            <a class="w-btn icon-btn" id="btn-google-link" href="https://www.google.com/search?q=погода+Киев+Украина" target="_blank" rel="noopener noreferrer" title="Открыть в Google Погоде" style="text-decoration:none;">Google ↗</a>
+            <button type="button" class="w-btn icon-btn" id="btn-toggle-units" title="Перемкнути одиниці (м/с, мм рт.ст. ↔ км/год, гПа)">м/с • мм</button>
+            <button type="button" class="w-btn icon-btn" id="btn-refresh-weather" title="Оновити прогноз">↻</button>
+            <a class="w-btn icon-btn" id="btn-google-link" href="https://www.google.com/search?q=погода+Київ+Україна" target="_blank" rel="noopener noreferrer" title="Відкрити в Google Погоді" style="text-decoration:none;">Google ↗</a>
           </div>
         </div>
 
@@ -1154,243 +953,223 @@
 
       <div id="weather-status-box"></div>
 
-      <div class="widget-card bg-stars" id="widget-weather-card" style="display:none;">
-        <div class="widget-header">
-          <div class="widget-head-left">
-            <button type="button" class="widget-bg-toggle" id="btn-widget-bg" title="Переключить фон виджета">✨ Фон</button>
-          </div>
-          <div class="widget-city-name" id="widget-city-title" title="Нажмите для смены города">Киев</div>
-          <div class="widget-head-minmax" id="widget-head-minmax">--/--°C</div>
-        </div>
-
-        <div class="widget-body">
-          <div class="widget-col-left">
-            <div class="widget-date" id="widget-date-str">---</div>
-            <div class="widget-clock" id="widget-clock-time">--:--</div>
-            <div class="widget-humidity" id="widget-humidity-str">Влажность: --%</div>
-          </div>
-
-          <div class="widget-col-center">
-            <div id="widget-center-icon"></div>
-            <div class="widget-cur-temp" id="widget-cur-temp">--°C</div>
-          </div>
-
-          <div class="widget-col-right">
-            <div class="widget-cond" id="widget-cond-str">--</div>
-            <div class="widget-feels-str" id="widget-feels-str">Ощущается: --°C</div>
-            <div id="widget-pressure-str">Давление: --</div>
-            <div id="widget-wind-str">Ветер: --</div>
-          </div>
-        </div>
-
-        <div class="widget-divider"></div>
-        <div class="widget-5days" id="widget-5days-strip"></div>
-        <div class="widget-extra-strip" id="widget-extra-strip"></div>
-      </div>
-
+      <!-- Поточна погода -->
       <div class="neu-card hero-weather" id="hero-weather-card" style="display:none;">
         <div class="hero-top">
           <div class="hero-temp-block">
             <div class="hero-icon-wrap" id="hero-icon"></div>
             <div>
               <div class="hero-temp" id="hero-temp">--°</div>
-              <div class="hero-feels" id="hero-minmax">Макс --° / Мин --°</div>
+              <div class="hero-feels" id="hero-minmax">Макс --° / Мін --°</div>
             </div>
           </div>
           <div class="hero-cond-col">
             <div class="hero-cond-text" id="hero-cond">--</div>
-            <div class="hero-feels" id="hero-feels">Ощущается как --°</div>
-            <div class="hero-updated" id="hero-updated">Обновлено: --:--</div>
+            <div class="hero-feels" id="hero-feels">Відчувається як --°</div>
+            <div class="hero-updated" id="hero-updated">Оновлено: --:--</div>
           </div>
         </div>
 
         <div class="badges-row" id="hero-badges"></div>
+
         <div class="metrics-grid" id="hero-metrics"></div>
+
         <div class="neu-inset-box sun-arc-box" id="hero-sun-arc"></div>
       </div>
 
+      <!-- Перемикач часового діапазону -->
       <div class="neu-card" id="forecast-shell" style="display:none; flex-direction:column; gap:12px;">
         <div class="range-switcher">
-          <button type="button" class="w-btn range-btn active" data-range="hourly">Почасовая</button>
-          <button type="button" class="w-btn range-btn" data-range="5days">5 дней</button>
-          <button type="button" class="w-btn range-btn" data-range="10days">10 дней</button>
+          <button type="button" class="w-btn range-btn active" data-range="hourly">Погодинна</button>
+          <button type="button" class="w-btn range-btn" data-range="5days">5 днів</button>
+          <button type="button" class="w-btn range-btn" data-range="10days">10 днів</button>
         </div>
 
+        <!-- Погодинна панель -->
         <div id="panel-hourly" style="display:flex; flex-direction:column; gap:10px;">
           <div class="day-pills-bar" id="hourly-day-pills"></div>
 
           <div class="neu-inset-box chart-wrap" id="hourly-chart-box">
             <div class="chart-caption">
-              <span>График: температура (°C) и осадки (%)</span>
+              <span>Графік: температура (°C) та опади (%)</span>
               <span id="chart-day-summary"></span>
             </div>
             <div id="hourly-chart-svg"></div>
           </div>
 
           <div class="section-title" style="margin-bottom:0;">
-            <span id="hourly-list-heading">ПОЧАСОВАЯ СВОДКА (С ТЕКУЩЕГО ЧАСА)</span>
+            <span>ПОГОДИННЕ ЗВЕДЕННЯ (НАТИСНІТЬ НА ГОДИНУ ДЛЯ ДЕТАЛЕЙ)</span>
             <span id="hourly-count-lbl"></span>
           </div>
 
           <div class="hourly-list" id="hourly-list"></div>
         </div>
 
+        <!-- Денна панель (5 або 10 днів) -->
         <div id="panel-daily" style="display:none; flex-direction:column; gap:10px;">
           <div class="section-title" style="margin-bottom:0;">
-            <span id="daily-section-title">ПРОГНОЗ НА 5 ДНЕЙ</span>
-            <span>Нажмите на день для деталей</span>
+            <span id="daily-section-title">ПРОГНОЗ НА 5 ДНІВ</span>
+            <span>Натисніть на день для деталей</span>
           </div>
           <div class="daily-list" id="daily-list"></div>
         </div>
       </div>
     </section>
 
+    <!-- ================= ВКЛАДКА ФАЗИ МІСЯЦЯ ================= -->
     <section class="tab-view" id="view-moon">
       <div class="neu-card moon-controls">
         <div class="section-title" style="margin-bottom:0;">
-          <span>ОБЛАСТЬ УКРАИНЫ И КООРДИНАТЫ</span>
-          <button type="button" class="w-btn" id="btn-moon-sync-city" style="padding:4px 9px; font-size:11px;">📍 Как в погоде</button>
+          <span>ОБЛАСТЬ УКРАЇНИ ТА КООРДИНАТИ</span>
+          <button type="button" class="w-btn" id="btn-moon-sync-city" style="padding:4px 9px; font-size:11px;">📍 Як у погоді</button>
         </div>
 
-        <select id="moon-oblast-select" class="w-select" aria-label="Выберите область Украины"></select>
+        <select id="moon-oblast-select" class="w-select" aria-label="Оберіть область України"></select>
 
         <div class="moon-coords-row">
-          <span id="moon-coords-display">Координаты: 50.4501° N, 30.5234° E • Europe/Kyiv</span>
-          <button type="button" class="w-btn" id="btn-toggle-custom-coords" style="padding:4px 9px; font-size:11px;">✎ Вручную</button>
+          <span id="moon-coords-display">Координати: 50.4501° N, 30.5234° E • Europe/Kyiv</span>
+          <button type="button" class="w-btn" id="btn-toggle-custom-coords" style="padding:4px 9px; font-size:11px;">✎ Вручну</button>
         </div>
 
         <div class="custom-coords-box" id="custom-coords-box">
           <input type="number" step="0.0001" id="inp-moon-lat" class="w-input" placeholder="Широта (44..52.5)" />
-          <input type="number" step="0.0001" id="inp-moon-lon" class="w-input" placeholder="Долгота (22..40.5)" />
+          <input type="number" step="0.0001" id="inp-moon-lon" class="w-input" placeholder="Довгота (22..40.5)" />
           <button type="button" class="w-btn primary" id="btn-apply-moon-coords">OK</button>
         </div>
 
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="w-btn" id="btn-moon-prev-day">◀</button>
           <input type="date" id="inp-moon-date" class="w-input" style="flex:1; min-width:140px;" />
-          <button type="button" class="w-btn" id="btn-moon-today">Сегодня</button>
+          <button type="button" class="w-btn" id="btn-moon-today">Сьогодні</button>
           <button type="button" class="w-btn" id="btn-moon-next-day">▶</button>
         </div>
       </div>
 
+      <!-- Головна картка Місяця -->
       <div class="neu-card">
         <div class="moon-hero">
           <div class="moon-svg-stage" id="moon-hero-svg"></div>
           <div class="moon-hero-info">
             <div class="moon-phase-title" id="moon-phase-name">--</div>
-            <div class="moon-illum-big" id="moon-illum-text">Освещённость: --%</div>
-            <div style="font-size:12.5px; color:var(--text-muted,#8d99ab);" id="moon-age-text">Возраст Луны: -- сут.</div>
-            <div style="font-size:12.5px; color:var(--text-muted,#8d99ab);" id="moon-dist-text">Расстояние: -- км</div>
+            <div class="moon-illum-big" id="moon-illum-text">Освітленість: --%</div>
+            <div style="font-size:12.5px; color:var(--text-muted,#8d99ab);" id="moon-age-text">Вік Місяця: -- діб</div>
+            <div style="font-size:12.5px; color:var(--text-muted,#8d99ab);" id="moon-dist-text">Відстань: -- км</div>
             <div style="font-size:12px; color:var(--text-muted,#8d99ab);" id="moon-date-label">--</div>
           </div>
         </div>
       </div>
 
+      <!-- Схід / Захід Місяця та Сонця -->
       <div class="neu-card">
-        <div class="section-title">ВОСХОД И ЗАКАТ (ПО КООРДИНАТАМ ОБЛАСТИ)</div>
+        <div class="section-title">СХІД І ЗАХІД (ЗА КООРДИНАТАМИ ОБЛАСТІ)</div>
         <div class="moon-meta-grid" id="moon-rise-set-grid"></div>
       </div>
 
+      <!-- Найближчі фази Місяця -->
       <div class="neu-card">
-        <div class="section-title">БЛИЖАЙШИЕ КЛЮЧЕВЫЕ ФАЗЫ</div>
+        <div class="section-title">НАЙБЛИЖЧІ КЛЮЧОВІ ФАЗИ</div>
         <div class="moon-next-grid" id="moon-next-phases-grid"></div>
       </div>
 
+      <!-- Календар на 30 днів -->
       <div class="neu-card">
         <div class="section-title">
-          <span>ЛУННЫЙ КАЛЕНДАРЬ (30 ДНЕЙ)</span>
-          <span>Восход / Закат</span>
+          <span>МІСЯЧНИЙ КАЛЕНДАР (30 ДНІВ)</span>
+          <span>Схід / Захід</span>
         </div>
         <div class="moon-calendar-list" id="moon-calendar-list"></div>
       </div>
     </section>
   </div>
 
+  <!-- Модальне вікно вибору міста України -->
   <div class="modal-overlay" id="city-modal">
-    <div class="neu-card modal-box" role="dialog" aria-modal="true" aria-label="Выбор города Украины">
+    <div class="neu-card modal-box" role="dialog" aria-modal="true" aria-label="Вибір міста України">
       <div class="modal-head">
-        <h3>🇺🇦 Города Украины</h3>
+        <h3>🇺🇦 Міста України</h3>
         <button type="button" class="w-btn" id="btn-close-city-modal" style="padding:6px 10px;">✕</button>
       </div>
       <div style="display:flex; gap:6px;">
-        <input type="text" id="inp-city-search" class="w-input" placeholder="Поиск города или села (например: Щербаки, Львов)..." />
-        <button type="button" class="w-btn primary" id="btn-city-search-go">Найти</button>
+        <input type="text" id="inp-city-search" class="w-input" placeholder="Пошук міста або села (наприклад: Львів, Бровари)..." />
+        <button type="button" class="w-btn primary" id="btn-city-search-go">Знайти</button>
       </div>
       <div id="city-search-hint" style="font-size:11.5px; color:var(--text-muted,#8d99ab);">
-        Выберите из списка или введите название любого населённого пункта Украины.
+        Оберіть зі списку або введіть назву будь-якого населеного пункту України.
       </div>
       <div class="city-results" id="city-results-list"></div>
     </div>
   </div>
-
+  
   <script>
     (() => {
       'use strict';
 
+      /* ================= Довідник міст і областей України ================= */
       const UA_OBLASTS = [
-        { id: 'kyiv_city', name: 'г. Киев', city: 'Киев', lat: 50.4501, lon: 30.5234 },
-        { id: 'vinnytsia', name: 'Винницкая область', city: 'Винница', lat: 49.2331, lon: 28.4682 },
-        { id: 'volyn', name: 'Волынская область', city: 'Луцк', lat: 50.7472, lon: 25.3254 },
-        { id: 'dnipro', name: 'Днепропетровская область', city: 'Днепр', lat: 48.4647, lon: 35.0462 },
-        { id: 'donetsk', name: 'Донецкая область', city: 'Донецк', lat: 48.0159, lon: 37.8029 },
-        { id: 'zhytomyr', name: 'Житомирская область', city: 'Житомир', lat: 50.2547, lon: 28.6587 },
-        { id: 'zakarpattia', name: 'Закарпатская область', city: 'Ужгород', lat: 48.6208, lon: 22.2879 },
-        { id: 'zaporizhzhia', name: 'Запорожская область', city: 'Запорожье', lat: 47.8388, lon: 35.1396 },
-        { id: 'ivano_frankivsk', name: 'Ивано-Франковская область', city: 'Ивано-Франковск', lat: 48.9226, lon: 24.7111 },
-        { id: 'kyiv_obl', name: 'Киевская область', city: 'Белая Церковь', lat: 49.7989, lon: 30.1153 },
-        { id: 'kirovohrad', name: 'Кировоградская область', city: 'Кропивницкий', lat: 48.5079, lon: 32.2623 },
-        { id: 'luhansk', name: 'Луганская область', city: 'Луганск', lat: 48.5740, lon: 39.3078 },
-        { id: 'lviv', name: 'Львовская область', city: 'Львов', lat: 49.8397, lon: 24.0297 },
-        { id: 'mykolaiv', name: 'Николаевская область', city: 'Николаев', lat: 46.9750, lon: 31.9946 },
-        { id: 'odesa', name: 'Одесская область', city: 'Одесса', lat: 46.4825, lon: 30.7233 },
-        { id: 'poltava', name: 'Полтавская область', city: 'Полтава', lat: 49.5883, lon: 34.5514 },
-        { id: 'rivne', name: 'Ровненская область', city: 'Ровно', lat: 50.6199, lon: 26.2516 },
-        { id: 'sumy', name: 'Сумская область', city: 'Сумы', lat: 50.9077, lon: 34.7981 },
-        { id: 'ternopil', name: 'Тернопольская область', city: 'Тернополь', lat: 49.5535, lon: 25.5948 },
-        { id: 'kharkiv', name: 'Харьковская область', city: 'Харьков', lat: 49.9935, lon: 36.2304 },
-        { id: 'kherson', name: 'Херсонская область', city: 'Херсон', lat: 46.6354, lon: 32.6169 },
-        { id: 'khmelnytskyi', name: 'Хмельницкая область', city: 'Хмельницкий', lat: 49.4230, lon: 26.9871 },
-        { id: 'cherkasy', name: 'Черкасская область', city: 'Черкассы', lat: 49.4444, lon: 32.0598 },
-        { id: 'chernivtsi', name: 'Черновицкая область', city: 'Черновцы', lat: 48.2921, lon: 25.9358 },
-        { id: 'chernihiv', name: 'Черниговская область', city: 'Чернигов', lat: 51.4982, lon: 31.2893 },
-        { id: 'crimea', name: 'АР Крым', city: 'Симферополь', lat: 44.9521, lon: 34.1024 },
-        { id: 'sevastopol', name: 'г. Севастополь', city: 'Севастополь', lat: 44.6167, lon: 33.5254 }
+        { id: 'kyiv_city', name: 'м. Київ', city: 'Київ', lat: 50.4501, lon: 30.5234 },
+        { id: 'vinnytsia', name: 'Вінницька область', city: 'Вінниця', lat: 49.2331, lon: 28.4682 },
+        { id: 'volyn', name: 'Волинська область', city: 'Луцьк', lat: 50.7472, lon: 25.3254 },
+        { id: 'dnipro', name: 'Дніпропетровська область', city: 'Дніпро', lat: 48.4647, lon: 35.0462 },
+        { id: 'donetsk', name: 'Донецька область', city: 'Донецьк', lat: 48.0159, lon: 37.8029 },
+        { id: 'zhytomyr', name: 'Житомирська область', city: 'Житомир', lat: 50.2547, lon: 28.6587 },
+        { id: 'zakarpattia', name: 'Закарпатська область', city: 'Ужгород', lat: 48.6208, lon: 22.2879 },
+        { id: 'zaporizhzhia', name: 'Запорізька область', city: 'Запоріжжя', lat: 47.8388, lon: 35.1396 },
+        { id: 'ivano_frankivsk', name: 'Івано-Франківська область', city: 'Івано-Франківськ', lat: 48.9226, lon: 24.7111 },
+        { id: 'kyiv_obl', name: 'Київська область', city: 'Біла Церква', lat: 49.7989, lon: 30.1153 },
+        { id: 'kirovohrad', name: 'Кіровоградська область', city: 'Кропивницький', lat: 48.5079, lon: 32.2623 },
+        { id: 'luhansk', name: 'Луганська область', city: 'Луганськ', lat: 48.5740, lon: 39.3078 },
+        { id: 'lviv', name: 'Львівська область', city: 'Львів', lat: 49.8397, lon: 24.0297 },
+        { id: 'mykolaiv', name: 'Миколаївська область', city: 'Миколаїв', lat: 46.9750, lon: 31.9946 },
+        { id: 'odesa', name: 'Одеська область', city: 'Одеса', lat: 46.4825, lon: 30.7233 },
+        { id: 'poltava', name: 'Полтавська область', city: 'Полтава', lat: 49.5883, lon: 34.5514 },
+        { id: 'rivne', name: 'Рівненська область', city: 'Рівне', lat: 50.6199, lon: 26.2516 },
+        { id: 'sumy', name: 'Сумська область', city: 'Суми', lat: 50.9077, lon: 34.7981 },
+        { id: 'ternopil', name: 'Тернопільська область', city: 'Тернопіль', lat: 49.5535, lon: 25.5948 },
+        { id: 'kharkiv', name: 'Харківська область', city: 'Харків', lat: 49.9935, lon: 36.2304 },
+        { id: 'kherson', name: 'Херсонська область', city: 'Херсон', lat: 46.6354, lon: 32.6169 },
+        { id: 'khmelnytskyi', name: 'Хмельницька область', city: 'Хмельницький', lat: 49.4230, lon: 26.9871 },
+        { id: 'cherkasy', name: 'Черкаська область', city: 'Черкаси', lat: 49.4444, lon: 32.0598 },
+        { id: 'chernivtsi', name: 'Чернівецька область', city: 'Чернівці', lat: 48.2921, lon: 25.9358 },
+        { id: 'chernihiv', name: 'Чернігівська область', city: 'Чернігів', lat: 51.4982, lon: 31.2893 },
+        { id: 'crimea', name: 'АР Крим', city: 'Сімферополь', lat: 44.9521, lon: 34.1024 },
+        { id: 'sevastopol', name: 'м. Севастополь', city: 'Севастополь', lat: 44.6167, lon: 33.5254 }
       ];
 
       const PRESET_CITIES = [
-        { id: 'ua_kyiv', name: 'Киев', region: 'г. Киев', lat: 50.4501, lon: 30.5234 },
-        { id: 'ua_kharkiv', name: 'Харьков', region: 'Харьковская область', lat: 49.9935, lon: 36.2304 },
-        { id: 'ua_odesa', name: 'Одесса', region: 'Одесская область', lat: 46.4825, lon: 30.7233 },
-        { id: 'ua_dnipro', name: 'Днепр', region: 'Днепропетровская область', lat: 48.4647, lon: 35.0462 },
-        { id: 'ua_lviv', name: 'Львов', region: 'Львовская область', lat: 49.8397, lon: 24.0297 },
-        { id: 'ua_zaporizhzhia', name: 'Запорожье', region: 'Запорожская область', lat: 47.8388, lon: 35.1396 },
-        { id: 'ua_kryvyi_rih', name: 'Кривой Рог', region: 'Днепропетровская область', lat: 47.9105, lon: 33.3918 },
-        { id: 'ua_mykolaiv', name: 'Николаев', region: 'Николаевская область', lat: 46.9750, lon: 31.9946 },
-        { id: 'ua_vinnytsia', name: 'Винница', region: 'Винницкая область', lat: 49.2331, lon: 28.4682 },
-        { id: 'ua_poltava', name: 'Полтава', region: 'Полтавская область', lat: 49.5883, lon: 34.5514 },
-        { id: 'ua_chernihiv', name: 'Чернигов', region: 'Черниговская область', lat: 51.4982, lon: 31.2893 },
-        { id: 'ua_cherkasy', name: 'Черкассы', region: 'Черкасская область', lat: 49.4444, lon: 32.0598 },
-        { id: 'ua_zhytomyr', name: 'Житомир', region: 'Житомирская область', lat: 50.2547, lon: 28.6587 },
-        { id: 'ua_sumy', name: 'Сумы', region: 'Сумская область', lat: 50.9077, lon: 34.7981 },
-        { id: 'ua_khmelnytskyi', name: 'Хмельницкий', region: 'Хмельницкая область', lat: 49.4230, lon: 26.9871 },
-        { id: 'ua_chernivtsi', name: 'Черновцы', region: 'Черновицкая область', lat: 48.2921, lon: 25.9358 },
-        { id: 'ua_rivne', name: 'Ровно', region: 'Ровненская область', lat: 50.6199, lon: 26.2516 },
-        { id: 'ua_ivano_frankivsk', name: 'Ивано-Франковск', region: 'Ивано-Франковская область', lat: 48.9226, lon: 24.7111 },
-        { id: 'ua_ternopil', name: 'Тернополь', region: 'Тернопольская область', lat: 49.5535, lon: 25.5948 },
-        { id: 'ua_lutsk', name: 'Луцк', region: 'Волынская область', lat: 50.7472, lon: 25.3254 },
-        { id: 'ua_uzhhorod', name: 'Ужгород', region: 'Закарпатская область', lat: 48.6208, lon: 22.2879 },
-        { id: 'ua_kropyvnytskyi', name: 'Кропивницкий', region: 'Кировоградская область', lat: 48.5079, lon: 32.2623 },
-        { id: 'ua_kherson', name: 'Херсон', region: 'Херсонская область', lat: 46.6354, lon: 32.6169 },
-        { id: 'ua_kramatorsk', name: 'Краматорск', region: 'Донецкая область', lat: 48.7390, lon: 37.5844 },
-        { id: 'ua_donetsk', name: 'Донецк', region: 'Донецкая область', lat: 48.0159, lon: 37.8029 },
-        { id: 'ua_mariupol', name: 'Мариуполь', region: 'Донецкая область', lat: 47.0971, lon: 37.5434 },
-        { id: 'ua_luhansk', name: 'Луганск', region: 'Луганская область', lat: 48.5740, lon: 39.3078 },
-        { id: 'ua_kremenchuk', name: 'Кременчуг', region: 'Полтавская область', lat: 49.0680, lon: 33.4204 },
-        { id: 'ua_bila_tserkva', name: 'Белая Церковь', region: 'Киевская область', lat: 49.7989, lon: 30.1153 },
-        { id: 'ua_simferopol', name: 'Симферополь', region: 'АР Крым', lat: 44.9521, lon: 34.1024 },
-        { id: 'ua_sevastopol', name: 'Севастополь', region: 'г. Севастополь', lat: 44.6167, lon: 33.5254 }
+        { id: 'ua_kyiv', name: 'Київ', region: 'м. Київ', lat: 50.4501, lon: 30.5234 },
+        { id: 'ua_kharkiv', name: 'Харків', region: 'Харківська область', lat: 49.9935, lon: 36.2304 },
+        { id: 'ua_odesa', name: 'Одеса', region: 'Одеська область', lat: 46.4825, lon: 30.7233 },
+        { id: 'ua_dnipro', name: 'Дніпро', region: 'Дніпропетровська область', lat: 48.4647, lon: 35.0462 },
+        { id: 'ua_lviv', name: 'Львів', region: 'Львівська область', lat: 49.8397, lon: 24.0297 },
+        { id: 'ua_zaporizhzhia', name: 'Запоріжжя', region: 'Запорізька область', lat: 47.8388, lon: 35.1396 },
+        { id: 'ua_kryvyi_rih', name: 'Кривий Ріг', region: 'Дніпропетровська область', lat: 47.9105, lon: 33.3918 },
+        { id: 'ua_mykolaiv', name: 'Миколаїв', region: 'Миколаївська область', lat: 46.9750, lon: 31.9946 },
+        { id: 'ua_vinnytsia', name: 'Вінниця', region: 'Вінницька область', lat: 49.2331, lon: 28.4682 },
+        { id: 'ua_poltava', name: 'Полтава', region: 'Полтавська область', lat: 49.5883, lon: 34.5514 },
+        { id: 'ua_chernihiv', name: 'Чернігів', region: 'Чернігівська область', lat: 51.4982, lon: 31.2893 },
+        { id: 'ua_cherkasy', name: 'Черкаси', region: 'Черкаська область', lat: 49.4444, lon: 32.0598 },
+        { id: 'ua_zhytomyr', name: 'Житомир', region: 'Житомирська область', lat: 50.2547, lon: 28.6587 },
+        { id: 'ua_sumy', name: 'Суми', region: 'Сумська область', lat: 50.9077, lon: 34.7981 },
+        { id: 'ua_khmelnytskyi', name: 'Хмельницький', region: 'Хмельницька область', lat: 49.4230, lon: 26.9871 },
+        { id: 'ua_chernivtsi', name: 'Чернівці', region: 'Чернівецька область', lat: 48.2921, lon: 25.9358 },
+        { id: 'ua_rivne', name: 'Рівне', region: 'Рівненська область', lat: 50.6199, lon: 26.2516 },
+        { id: 'ua_ivano_frankivsk', name: 'Івано-Франківськ', region: 'Івано-Франківська область', lat: 48.9226, lon: 24.7111 },
+        { id: 'ua_ternopil', name: 'Тернопіль', region: 'Тернопільська область', lat: 49.5535, lon: 25.5948 },
+        { id: 'ua_lutsk', name: 'Луцьк', region: 'Волинська область', lat: 50.7472, lon: 25.3254 },
+        { id: 'ua_uzhhorod', name: 'Ужгород', region: 'Закарпатська область', lat: 48.6208, lon: 22.2879 },
+        { id: 'ua_kropyvnytskyi', name: 'Кропивницький', region: 'Кіровоградська область', lat: 48.5079, lon: 32.2623 },
+        { id: 'ua_kherson', name: 'Херсон', region: 'Херсонська область', lat: 46.6354, lon: 32.6169 },
+        { id: 'ua_kramatorsk', name: 'Краматорськ', region: 'Донецька область', lat: 48.7390, lon: 37.5844 },
+        { id: 'ua_donetsk', name: 'Донецьк', region: 'Донецька область', lat: 48.0159, lon: 37.8029 },
+        { id: 'ua_mariupol', name: 'Маріуполь', region: 'Донецька область', lat: 47.0971, lon: 37.5434 },
+        { id: 'ua_luhansk', name: 'Луганськ', region: 'Луганська область', lat: 48.5740, lon: 39.3078 },
+        { id: 'ua_kremenchuk', name: 'Кременчук', region: 'Полтавська область', lat: 49.0680, lon: 33.4204 },
+        { id: 'ua_bila_tserkva', name: 'Біла Церква', region: 'Київська область', lat: 49.7989, lon: 30.1153 },
+        { id: 'ua_simferopol', name: 'Сімферополь', region: 'АР Крим', lat: 44.9521, lon: 34.1024 },
+        { id: 'ua_sevastopol', name: 'Севастополь', region: 'м. Севастополь', lat: 44.6167, lon: 33.5254 }
       ];
 
+      /* ================= Сховище (сумісне з BlockState меню) ================= */
       function loadSaved(key, fallback) {
         try {
           if (window.BlockState && typeof window.BlockState.get === 'function') {
@@ -1416,15 +1195,20 @@
         } catch (e) {}
       }
 
+      function localizePresetCity(city) {
+        if (!city || !city.id) return PRESET_CITIES[0];
+        const preset = PRESET_CITIES.find((p) => p.id === city.id);
+        return preset ? preset : city;
+      }
+
+      /* ================= Стан застосунку ================= */
       let state = {
         activeMainTab: loadSaved('activeMainTab', 'weather'),
-        city: loadSaved('city', PRESET_CITIES[0]),
-        favorites: loadSaved('favorites', [PRESET_CITIES[0], PRESET_CITIES[1], PRESET_CITIES[2], PRESET_CITIES[4]]),
-        viewStyle: loadSaved('viewStyle', 'widget'),
-        widgetBg: loadSaved('widgetBg', 'stars'),
+        city: localizePresetCity(loadSaved('city', PRESET_CITIES[0])),
+        favorites: (loadSaved('favorites', [PRESET_CITIES[0], PRESET_CITIES[1], PRESET_CITIES[2], PRESET_CITIES[4]]) || []).map(localizePresetCity),
         range: loadSaved('range', 'hourly'),
         selectedDayIndex: 0,
-        metricMode: loadSaved('metricMode', 'ms_hpa'),
+        metricMode: loadSaved('metricMode', 'ms_mm'), // 'ms_mm' | 'kmh_hpa'
         moonOblastId: loadSaved('moonOblastId', 'kyiv_city'),
         moonCustomCoords: loadSaved('moonCustomCoords', null),
         moonDateStr: ''
@@ -1432,10 +1216,10 @@
 
       let weatherData = null;
       let airQualityData = null;
-      let svgUid = 0;
 
       const $ = (id) => document.getElementById(id);
 
+      /* ================= Час у часовому поясі України (Europe/Kyiv) ================= */
       function getKyivDateStr(date = new Date()) {
         return new Intl.DateTimeFormat('en-CA', {
           timeZone: 'Europe/Kyiv',
@@ -1445,7 +1229,7 @@
         }).format(date);
       }
 
-      function getKyivParts(date = new Date()) {
+      function getKyivParts(date) {
         const parts = new Intl.DateTimeFormat('en-CA', {
           timeZone: 'Europe/Kyiv',
           year: 'numeric', month: '2-digit', day: '2-digit',
@@ -1458,11 +1242,6 @@
           year: +m.year, month: +m.month, day: +m.day,
           hour: +m.hour, minute: +m.minute, second: +m.second
         };
-      }
-
-      function getKyivCurrentHourIso() {
-        const p = getKyivParts(new Date());
-        return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}T${String(p.hour).padStart(2, '0')}`;
       }
 
       function getKyivMidnightMs(dateStr) {
@@ -1479,7 +1258,7 @@
 
       function formatKyivTime(dateOrMs) {
         if (dateOrMs === null || dateOrMs === undefined || isNaN(dateOrMs)) return '--:--';
-        return new Intl.DateTimeFormat('ru-RU', {
+        return new Intl.DateTimeFormat('uk-UA', {
           timeZone: 'Europe/Kyiv',
           hour: '2-digit',
           minute: '2-digit',
@@ -1489,7 +1268,7 @@
 
       function formatKyivDateTime(dateOrMs) {
         if (!dateOrMs) return '--';
-        return new Intl.DateTimeFormat('ru-RU', {
+        return new Intl.DateTimeFormat('uk-UA', {
           timeZone: 'Europe/Kyiv',
           day: 'numeric',
           month: 'short',
@@ -1497,20 +1276,6 @@
           minute: '2-digit',
           hourCycle: 'h23'
         }).format(new Date(dateOrMs));
-      }
-
-      function formatWidgetDate(date = new Date()) {
-        const p = getKyivParts(date);
-        const utcMid = new Date(Date.UTC(p.year, p.month - 1, p.day, 12, 0, 0));
-        const months = ['янв.', 'фев.', 'мар.', 'апр.', 'май', 'июн.', 'июл.', 'авг.', 'сен.', 'окт.', 'ноя.', 'дек.'];
-        const wds = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-        return `${months[p.month - 1]} ${String(p.day).padStart(2, '0')}, ${p.year} - ${wds[utcMid.getUTCDay()]}`;
-      }
-
-      function getWeekdayShortUpper(dateStr) {
-        const [y, m, d] = dateStr.split('-').map(Number);
-        const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-        return ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'][dt.getUTCDay()];
       }
 
       function addDaysToDateStr(dateStr, deltaDays) {
@@ -1522,122 +1287,88 @@
       function formatHumanDay(dateStr, idx) {
         const [y, m, d] = dateStr.split('-').map(Number);
         const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-        const wd = new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', weekday: 'short' }).format(dt);
-        const dm = new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(dt);
+        const wd = new Intl.DateTimeFormat('uk-UA', { timeZone: 'UTC', weekday: 'short' }).format(dt);
+        const dm = new Intl.DateTimeFormat('uk-UA', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(dt);
         const wdCap = wd.charAt(0).toUpperCase() + wd.slice(1);
-        if (idx === 0) return { title: 'Сегодня', sub: dm };
+        if (idx === 0) return { title: 'Сьогодні', sub: dm };
         if (idx === 1) return { title: 'Завтра', sub: dm };
         return { title: wdCap, sub: dm };
       }
 
       state.moonDateStr = getKyivDateStr();
-      
-        const WMO_MAP = {
+
+      /* ================= Погодні коди WMO та SVG іконки ================= */
+      const WMO_MAP = {
         0: { text: 'Ясно', icon: 'clear' },
-        1: { text: 'Малооблачно', icon: 'partly' },
-        2: { text: 'Переменная облачность', icon: 'partly' },
-        3: { text: 'Пасмурно', icon: 'cloudy' },
+        1: { text: 'Переважно ясно', icon: 'partly' },
+        2: { text: 'Мінлива хмарність', icon: 'partly' },
+        3: { text: 'Похмуро', icon: 'cloudy' },
         45: { text: 'Туман', icon: 'fog' },
-        48: { text: 'Ледяной туман', icon: 'fog' },
-        51: { text: 'Слабая морось', icon: 'drizzle' },
-        53: { text: 'Умеренная морось', icon: 'drizzle' },
-        55: { text: 'Сильная морось', icon: 'drizzle' },
-        56: { text: 'Ледяная морось', icon: 'sleet' },
-        57: { text: 'Ледяная морось', icon: 'sleet' },
-        61: { text: 'Небольшой дождь', icon: 'rain' },
-        63: { text: 'Умеренный дождь', icon: 'rain' },
-        65: { text: 'Сильный дождь', icon: 'heavy_rain' },
-        66: { text: 'Ледяной дождь', icon: 'sleet' },
-        67: { text: 'Сильный ледяной дождь', icon: 'sleet' },
-        71: { text: 'Небольшой снег', icon: 'snow' },
-        73: { text: 'Умеренный снег', icon: 'snow' },
-        75: { text: 'Сильный снег', icon: 'heavy_snow' },
-        77: { text: 'Снежная крупа', icon: 'snow' },
-        80: { text: 'Ливневый дождь', icon: 'rain' },
-        81: { text: 'Сильный ливень', icon: 'heavy_rain' },
-        82: { text: 'Очень сильный ливень', icon: 'heavy_rain' },
-        85: { text: 'Снежный заряд', icon: 'snow' },
-        86: { text: 'Сильный снегопад', icon: 'heavy_snow' },
+        48: { text: 'Крижаний туман / паморозь', icon: 'fog' },
+        51: { text: 'Слабка мряка', icon: 'drizzle' },
+        53: { text: 'Помірна мряка', icon: 'drizzle' },
+        55: { text: 'Сильна мряка', icon: 'drizzle' },
+        56: { text: 'Слабка крижана мряка', icon: 'sleet' },
+        57: { text: 'Крижана мряка', icon: 'sleet' },
+        61: { text: 'Невеликий дощ', icon: 'rain' },
+        63: { text: 'Помірний дощ', icon: 'rain' },
+        65: { text: 'Сильний дощ', icon: 'heavy_rain' },
+        66: { text: 'Крижаний дощ', icon: 'sleet' },
+        67: { text: 'Сильний крижаний дощ', icon: 'sleet' },
+        71: { text: 'Невеликий сніг', icon: 'snow' },
+        73: { text: 'Помірний сніг', icon: 'snow' },
+        75: { text: 'Сильний сніг', icon: 'heavy_snow' },
+        77: { text: 'Снігова крупа', icon: 'snow' },
+        80: { text: 'Зливовий дощ', icon: 'rain' },
+        81: { text: 'Сильна злива', icon: 'heavy_rain' },
+        82: { text: 'Дуже сильна злива', icon: 'heavy_rain' },
+        85: { text: 'Сніговий заряд', icon: 'snow' },
+        86: { text: 'Сильний снігопад', icon: 'heavy_snow' },
         95: { text: 'Гроза', icon: 'thunder' },
-        96: { text: 'Гроза с градом', icon: 'thunder' },
-        99: { text: 'Гроза с сильным градом', icon: 'thunder' }
+        96: { text: 'Гроза з невеликим градом', icon: 'thunder' },
+        99: { text: 'Гроза з градом', icon: 'thunder' }
       };
 
       function getWmoInfo(code) {
-        return WMO_MAP[code] || { text: 'Переменная погода', icon: 'partly' };
+        return WMO_MAP[code] || { text: 'Мінлива погода', icon: 'partly' };
       }
 
       function renderWeatherSvg(code, isDay = 1, size = 32) {
-        const uid = ++svgUid;
         const type = getWmoInfo(code).icon;
-
-        const defs = `
-          <defs>
-            <radialGradient id="sg${uid}" cx="45%" cy="40%" r="55%">
-              <stop offset="0%" stop-color="#fff7ae"/>
-              <stop offset="55%" stop-color="#fbbf24"/>
-              <stop offset="100%" stop-color="#ea580c"/>
-            </radialGradient>
-            <radialGradient id="sgl${uid}" cx="50%" cy="50%" r="50%">
-              <stop offset="55%" stop-color="rgba(251,191,36,0.45)"/>
-              <stop offset="100%" stop-color="rgba(251,191,36,0)"/>
-            </radialGradient>
-            <linearGradient id="cg${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f8fafc"/>
-              <stop offset="60%" stop-color="#cbd5e1"/>
-              <stop offset="100%" stop-color="#94a3b8"/>
-            </linearGradient>
-            <linearGradient id="dcg${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#cbd5e1"/>
-              <stop offset="55%" stop-color="#64748b"/>
-              <stop offset="100%" stop-color="#334155"/>
-            </linearGradient>
-          </defs>
-        `;
-
-        const sunFull = `
-          <circle cx="32" cy="32" r="27" fill="url(#sgl${uid})"/>
-          <circle cx="32" cy="32" r="15" fill="url(#sg${uid})"/>
-        `;
-        const moonFull = `
-          <circle cx="32" cy="32" r="24" fill="rgba(253,230,138,0.16)"/>
-          <path d="M38 14a16 16 0 1 0 14 23 13 13 0 1 1-14-23z" fill="#fde68a"/>
-        `;
-        const lightCloud = `<path d="M18 46h28a9.5 9.5 0 0 0 1.2-18.9A13.5 13.5 0 0 0 21 23.5a9.5 9.5 0 0 0-3 22.5z" fill="url(#cg${uid})" opacity="0.95"/>`;
-        const darkCloud = `<path d="M17 42h30a9.5 9.5 0 0 0 1.2-18.9A13.5 13.5 0 0 0 21 19.5a9.5 9.5 0 0 0-4 22.5z" fill="url(#dcg${uid})"/>`;
+        const sun = `<circle cx="32" cy="32" r="12" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="56"/><line x1="8" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="19" y2="19"/><line x1="45" y1="45" x2="49" y2="49"/><line x1="49" y1="15" x2="45" y2="19"/><line x1="19" y1="45" x2="15" y2="49"/></g>`;
+        const moon = `<path d="M38 14a16 16 0 1 0 14 23 13 13 0 1 1-14-23z" fill="#fde68a"/>`;
+        const cloud = `<path d="M20 46h26a10 10 0 0 0 1-20 13 13 0 0 0-25-3A9 9 0 0 0 20 46z" fill="#cbd5e1"/>`;
+        const darkCloud = `<path d="M20 44h26a10 10 0 0 0 1-20 13 13 0 0 0-25-3A9 9 0 0 0 20 44z" fill="#94a3b8"/>`;
 
         let inner = '';
         if (type === 'clear') {
-          inner = isDay ? sunFull : moonFull;
+          inner = isDay ? sun : moon;
         } else if (type === 'partly') {
           const orb = isDay
-            ? `<circle cx="30" cy="28" r="24" fill="url(#sgl${uid})"/><circle cx="30" cy="28" r="14" fill="url(#sg${uid})"/>`
-            : `<path d="M27 12a12 12 0 1 0 11 17 10 10 0 1 1-11-17z" fill="#fde68a"/>`;
-          inner = `${orb}<path d="M20 49h27a8.5 8.5 0 0 0 1-16.9 11.5 11.5 0 0 0-22.2-2.2A8 8 0 0 0 20 49z" fill="url(#cg${uid})" opacity="0.95"/>`;
+            ? `<circle cx="24" cy="24" r="10" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"><line x1="24" y1="8" x2="24" y2="11"/><line x1="8" y1="24" x2="11" y2="24"/><line x1="13" y1="13" x2="15.5" y2="15.5"/><line x1="35" y1="13" x2="32.5" y2="15.5"/></g>`
+            : `<path d="M27 12a11 11 0 1 0 10 16 9 9 0 1 1-10-16z" fill="#fde68a"/>`;
+          inner = `${orb}<path d="M22 48h24a9 9 0 0 0 1-18 11.5 11.5 0 0 0-22-2.5A8.5 8.5 0 0 0 22 48z" fill="#cbd5e1"/>`;
         } else if (type === 'cloudy') {
-          inner = `${lightCloud}<path d="M14 48h23a7 7 0 0 0 .8-13.9 9.5 9.5 0 0 0-18.3-1.8A6.5 6.5 0 0 0 14 48z" fill="url(#dcg${uid})" opacity="0.45"/>`;
+          inner = cloud;
         } else if (type === 'fog') {
-          inner = `<path d="M18 34h28a8 8 0 0 0 1-16 11 11 0 0 0-21-2A8 8 0 0 0 18 34z" fill="url(#cg${uid})"/><g stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"><line x1="12" y1="41" x2="52" y2="41"/><line x1="16" y1="48" x2="48" y2="48"/><line x1="20" y1="55" x2="44" y2="55"/></g>`;
+          inner = `<path d="M18 35h28a8 8 0 0 0 1-16 11 11 0 0 0-21-2A8 8 0 0 0 18 35z" fill="#94a3b8"/><g stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"><line x1="12" y1="42" x2="52" y2="42"/><line x1="16" y1="49" x2="48" y2="49"/><line x1="20" y1="56" x2="44" y2="56"/></g>`;
         } else if (type === 'drizzle' || type === 'rain' || type === 'heavy_rain') {
           const drops = type === 'heavy_rain' ? 3 : 2;
-          let lines = `<line x1="24" y1="45" x2="20" y2="56"/><line x1="35" y1="45" x2="31" y2="56"/>`;
-          if (drops === 3) lines += `<line x1="45" y1="45" x2="41" y2="56"/>`;
+          let lines = `<line x1="24" y1="47" x2="21" y2="56"/><line x1="34" y1="47" x2="31" y2="56"/>`;
+          if (drops === 3) lines += `<line x1="43" y1="47" x2="40" y2="56"/>`;
           inner = `${darkCloud}<g stroke="#60a5fa" stroke-width="3" stroke-linecap="round">${lines}</g>`;
         } else if (type === 'snow' || type === 'heavy_snow') {
-          const flakes = type === 'heavy_snow'
-            ? `<circle cx="20" cy="48" r="2.2"/><circle cx="28" cy="54" r="2.4"/><circle cx="36" cy="47" r="2.2"/><circle cx="44" cy="53" r="2.5"/><circle cx="23" cy="58" r="1.8"/><circle cx="38" cy="58" r="2"/>`
-            : `<circle cx="23" cy="49" r="2.4"/><circle cx="33" cy="54" r="2.4"/><circle cx="42" cy="49" r="2.4"/>`;
-          inner = `${darkCloud}<g fill="#e0f2fe">${flakes}</g>`;
+          inner = `${cloud}<g fill="#e0f2fe"><circle cx="24" cy="51" r="2.6"/><circle cx="34" cy="54" r="2.6"/><circle cx="43" cy="50" r="2.6"/></g>`;
         } else if (type === 'sleet') {
-          inner = `${darkCloud}<line x1="24" y1="45" x2="21" y2="55" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="51" r="2.8" fill="#e0f2fe"/>`;
+          inner = `${darkCloud}<line x1="24" y1="47" x2="21" y2="55" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="52" r="2.8" fill="#e0f2fe"/>`;
         } else if (type === 'thunder') {
-          inner = `${darkCloud}<polygon points="33,40 24,52 31,52 27,61 40,48 33,48" fill="#fbbf24"/>`;
+          inner = `${darkCloud}<polygon points="33,42 25,53 31,53 28,61 39,49 33,49" fill="#fbbf24"/>`;
         }
-
-        return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${defs}${inner}</svg>`;
+        return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${inner}</svg>`;
       }
 
-      const COMPASS_8 = ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'];
+      /* ================= Допоміжні функції метеорології ================= */
+      const COMPASS_8 = ['Пн', 'ПнСх', 'Сх', 'ПдСх', 'Пд', 'ПдЗх', 'Зх', 'ПнЗх'];
       function formatWindDir(deg) {
         if (deg === null || deg === undefined || isNaN(deg)) return '—';
         const idx = Math.round((((deg % 360) + 360) % 360) / 45) % 8;
@@ -1652,7 +1383,7 @@
       function formatWindSpeed(ms) {
         if (ms === null || ms === undefined || isNaN(ms)) return '—';
         if (state.metricMode === 'kmh_hpa') {
-          return `${Math.round(ms * 3.6)} км/ч`;
+          return `${Math.round(ms * 3.6)} км/год`;
         }
         return `${ms.toFixed(1).replace('.0', '')} м/с`;
       }
@@ -1660,22 +1391,22 @@
       function getBeaufortText(ms) {
         if (ms < 0.5) return 'Штиль';
         if (ms < 1.6) return 'Тихий';
-        if (ms < 3.4) return 'Лёгкий';
-        if (ms < 5.5) return 'Слабый';
-        if (ms < 8.0) return 'Умеренный';
-        if (ms < 10.8) return 'Свежий';
-        if (ms < 13.9) return 'Сильный';
-        if (ms < 17.2) return 'Крепкий';
-        if (ms < 20.8) return 'Очень крепкий';
+        if (ms < 3.4) return 'Легкий';
+        if (ms < 5.5) return 'Слабкий';
+        if (ms < 8.0) return 'Помірний';
+        if (ms < 10.8) return 'Свіжий';
+        if (ms < 13.9) return 'Сильний';
+        if (ms < 17.2) return 'Міцний';
+        if (ms < 20.8) return 'Дуже міцний';
         return 'Шторм';
       }
 
       function formatPressure(hpa) {
         if (hpa === null || hpa === undefined || isNaN(hpa)) return '—';
-        if (state.metricMode === 'ms_mm') {
-          return `${Math.round(hpa * 0.750062)} мм`;
+        if (state.metricMode === 'kmh_hpa') {
+          return `${Math.round(hpa)} гПа`;
         }
-        return `${Math.round(hpa)} гПа`;
+        return `${Math.round(hpa * 0.750062)} мм`;
       }
 
       function formatVisibility(meters) {
@@ -1688,8 +1419,8 @@
         if (code === 45 || code === 48) {
           return {
             level: 'high',
-            short: code === 48 ? 'Ледяной туман' : 'Туман',
-            full: code === 48 ? 'Густой ледяной туман / изморозь' : 'Туман (ограниченная видимость)'
+            short: code === 48 ? 'Крижаний туман' : 'Туман',
+            full: code === 48 ? 'Густий крижаний туман / паморозь' : 'Туман (обмежена видимість)'
           };
         }
         const spread = (temp !== null && dewPoint !== null && !isNaN(temp) && !isNaN(dewPoint))
@@ -1697,46 +1428,47 @@
           : null;
 
         if ((visMeters !== null && visMeters <= 1000) || (spread !== null && spread <= 1.2 && humidity >= 94 && windMs <= 3.5)) {
-          return { level: 'high', short: 'Риск тумана', full: 'Высокая вероятность тумана' };
+          return { level: 'high', short: 'Ризик туману', full: 'Висока ймовірність туману' };
         }
         if ((visMeters !== null && visMeters <= 4000) || (spread !== null && spread <= 2.5 && humidity >= 88 && windMs <= 4.5)) {
-          return { level: 'med', short: 'Дымка/туман', full: 'Возможна дымка или слабый туман' };
+          return { level: 'med', short: 'Серпанок/туман', full: 'Можливий серпанок або слабкий туман' };
         }
-        return { level: 'low', short: 'Нет', full: 'Туман маловероятен' };
+        return { level: 'low', short: 'Немає', full: 'Туман малоймовірний' };
       }
 
       function getUvLabel(uv) {
         if (uv === null || uv === undefined || isNaN(uv)) return '—';
         const v = Math.round(uv * 10) / 10;
-        if (v < 3) return `${v} (Низкий)`;
-        if (v < 6) return `${v} (Умеренный)`;
-        if (v < 8) return `${v} (Высокий)`;
-        return `${v} (Оч. высокий)`;
+        if (v < 3) return `${v} (Низький)`;
+        if (v < 6) return `${v} (Помірний)`;
+        if (v < 8) return `${v} (Високий)`;
+        return `${v} (Дуже високий)`;
       }
 
       function getAqiLabel(aqi) {
         if (aqi === null || aqi === undefined || isNaN(aqi)) return '—';
-        if (aqi <= 20) return `${aqi} (Отличный)`;
-        if (aqi <= 40) return `${aqi} (Хороший)`;
-        if (aqi <= 60) return `${aqi} (Средний)`;
-        if (aqi <= 80) return `${aqi} (Плохой)`;
-        return `${aqi} (Опасный)`;
+        if (aqi <= 20) return `${aqi} (Відмінне)`;
+        if (aqi <= 40) return `${aqi} (Добре)`;
+        if (aqi <= 60) return `${aqi} (Середнє)`;
+        if (aqi <= 80) return `${aqi} (Погане)`;
+        return `${aqi} (Небезпечне)`;
       }
 
       function formatDuration(seconds) {
-        if (!seconds || isNaN(seconds)) return '-- ч -- м';
+        if (!seconds || isNaN(seconds)) return '-- год -- хв';
         const h = Math.floor(seconds / 3600);
         const m = Math.round((seconds % 3600) / 60);
-        return `${h} ч ${String(m).padStart(2, '0')} м`;
+        return `${h} год ${String(m).padStart(2, '0')} хв`;
       }
 
+      /* ================= Завантаження погоди (Open-Meteo + AQI) ================= */
       async function fetchWeather() {
         const { lat, lon, name, region } = state.city;
         $('cur-city-name').textContent = name;
-        $('cur-city-sub').textContent = `${region || 'Украина'} • ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`;
-        $('btn-google-link').href = `https://www.google.com/search?q=${encodeURIComponent('погода ' + name + ' Украина')}`;
+        $('cur-city-sub').textContent = `${region || 'Україна'} • ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`;
+        $('btn-google-link').href = `https://www.google.com/search?q=${encodeURIComponent('погода ' + name + ' Україна')}`;
 
-        $('weather-status-box').innerHTML = `<div class="neu-card loading-banner">Загрузка погоды для г. ${name}...</div>`;
+        $('weather-status-box').innerHTML = `<div class="neu-card loading-banner">Завантаження погоди для м. ${name}...</div>`;
 
         const currentVars = 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m';
         const hourlyVarsWithVis = 'temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,pressure_msl,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day';
@@ -1772,117 +1504,21 @@
           }
 
           $('weather-status-box').innerHTML = '';
+          $('hero-weather-card').style.display = 'flex';
           $('forecast-shell').style.display = 'flex';
           renderAllWeather();
         } catch (err) {
           $('weather-status-box').innerHTML = `
             <div class="error-banner">
-              Не удалось загрузить данные погоды (${err.message || 'нет соединения'}). Проверьте интернет и нажмите ↻.
+              Не вдалося завантажити дані погоди (${err.message || 'немає з’єднання'}). Перевірте інтернет і натисніть ↻.
             </div>`;
         }
       }
 
-      function applyViewStyleVisibility() {
-        const isWidget = state.viewStyle === 'widget';
-        $('btn-toggle-view-style').textContent = isWidget ? '◫ Подробно' : '◫ Виджет';
-        $('btn-toggle-view-style').classList.toggle('active', isWidget);
-
-        if (!weatherData) {
-          $('widget-weather-card').style.display = 'none';
-          $('hero-weather-card').style.display = 'none';
-          return;
-        }
-        $('widget-weather-card').style.display = isWidget ? 'flex' : 'none';
-        $('hero-weather-card').style.display = isWidget ? 'none' : 'flex';
-      }
-
-      function updateWidgetClock() {
-        const now = new Date();
-        $('widget-clock-time').textContent = formatKyivTime(now);
-        $('widget-date-str').textContent = formatWidgetDate(now);
-      }
-
       function renderAllWeather() {
         if (!weatherData) return;
-        applyViewStyleVisibility();
-        if (state.viewStyle === 'widget') {
-          renderWidgetCard();
-        } else {
-          renderCurrentHero();
-        }
+        renderCurrentHero();
         renderRangeViews();
-      }
-
-      function renderWidgetCard() {
-        const cur = weatherData.current;
-        const h = weatherData.hourly;
-        const d = weatherData.daily;
-
-        const wCard = $('widget-weather-card');
-        wCard.classList.toggle('bg-stars', state.widgetBg !== 'theme');
-        wCard.classList.toggle('bg-theme', state.widgetBg === 'theme');
-        $('btn-widget-bg').textContent = state.widgetBg === 'theme' ? '✨ Звёзды' : '🎨 Тема';
-
-        const nowHourIso = getKyivCurrentHourIso();
-        let hIdx = h.time.findIndex((t) => t.startsWith(nowHourIso));
-        if (hIdx < 0) hIdx = 0;
-
-        const dewPoint = h.dew_point_2m ? h.dew_point_2m[hIdx] : null;
-        const visMeters = h.visibility ? h.visibility[hIdx] : null;
-        const precipProb = h.precipitation_probability ? h.precipitation_probability[hIdx] : (d.precipitation_probability_max[0] || 0);
-        const fog = analyzeFog(cur.weather_code, cur.temperature_2m, dewPoint, cur.relative_humidity_2m, cur.wind_speed_10m, visMeters);
-        const wmo = getWmoInfo(cur.weather_code);
-
-        const max0 = Math.round(d.temperature_2m_max[0]);
-        const min0 = Math.round(d.temperature_2m_min[0]);
-
-        $('widget-city-title').textContent = state.city.name;
-        $('widget-head-minmax').textContent = `${max0}/${min0}°C`;
-
-        updateWidgetClock();
-        $('widget-humidity-str').textContent = `Влажность: ${cur.relative_humidity_2m}%`;
-
-        $('widget-center-icon').innerHTML = renderWeatherSvg(cur.weather_code, cur.is_day, 74);
-        $('widget-cur-temp').textContent = `${Math.round(cur.temperature_2m)}°C`;
-
-        $('widget-cond-str').textContent = wmo.text;
-        $('widget-feels-str').textContent = `Ощущается: ${Math.round(cur.apparent_temperature)}°C`;
-        $('widget-pressure-str').textContent = `Давление: ${formatPressure(cur.pressure_msl)}`;
-        $('widget-wind-str').textContent = `Ветер: ${formatWindSpeed(cur.wind_speed_10m)} ${formatWindDir(cur.wind_direction_10m)}`;
-
-        let stripHtml = '';
-        const count5 = Math.min(5, d.time.length);
-        for (let i = 0; i < count5; i++) {
-          const wdUpper = getWeekdayShortUpper(d.time[i]);
-          const dMax = Math.round(d.temperature_2m_max[i]);
-          const dMin = Math.round(d.temperature_2m_min[i]);
-          const isActive = state.range === 'hourly' && state.selectedDayIndex === i;
-          stripHtml += `
-            <div class="widget-day-col ${isActive ? 'active' : ''}" data-widget-day="${i}" title="Почасовой прогноз на ${d.time[i]}">
-              <div class="widget-day-lbl">${wdUpper}</div>
-              <div>${renderWeatherSvg(d.weather_code[i], 1, 44)}</div>
-              <div class="widget-day-temps">${dMax}/${dMin}°C</div>
-            </div>
-          `;
-        }
-        $('widget-5days-strip').innerHTML = stripHtml;
-        $('widget-5days-strip').querySelectorAll('[data-widget-day]').forEach((el) => {
-          el.addEventListener('click', () => {
-            state.selectedDayIndex = parseInt(el.dataset.widgetDay, 10);
-            state.range = 'hourly';
-            saveSaved('range', 'hourly');
-            renderWidgetCard();
-            renderRangeViews();
-          });
-        });
-
-        const sr = d.sunrise[0] ? d.sunrise[0].slice(11, 16) : '--:--';
-        const ss = d.sunset[0] ? d.sunset[0].slice(11, 16) : '--:--';
-        $('widget-extra-strip').innerHTML = `
-          <span>💧 Осадки: <b>${precipProb ?? 0}%</b></span>
-          <span>🌫 Туман: <b>${fog.short}</b>${visMeters ? ' (' + formatVisibility(visMeters) + ')' : ''}</span>
-          <span>🌅 ${sr} • 🌇 ${ss}</span>
-        `;
       }
 
       function renderCurrentHero() {
@@ -1890,7 +1526,7 @@
         const h = weatherData.hourly;
         const d = weatherData.daily;
 
-        const nowStr = getKyivCurrentHourIso();
+        const nowStr = cur.time ? cur.time.slice(0, 13) : '';
         let hIdx = h.time.findIndex((t) => t.startsWith(nowStr));
         if (hIdx < 0) hIdx = 0;
 
@@ -1904,25 +1540,25 @@
 
         $('hero-icon').innerHTML = renderWeatherSvg(cur.weather_code, cur.is_day, 64);
         $('hero-temp').textContent = `${Math.round(cur.temperature_2m)}°`;
-        $('hero-minmax').textContent = `Макс ${Math.round(d.temperature_2m_max[0])}° / Мин ${Math.round(d.temperature_2m_min[0])}°`;
+        $('hero-minmax').textContent = `Макс ${Math.round(d.temperature_2m_max[0])}° / Мін ${Math.round(d.temperature_2m_min[0])}°`;
         $('hero-cond').textContent = wmo.text;
-        $('hero-feels').textContent = `Ощущается как ${Math.round(cur.apparent_temperature)}°`;
-        $('hero-updated').textContent = `Киев: ${formatKyivTime(new Date())}`;
+        $('hero-feels').textContent = `Відчувається як ${Math.round(cur.apparent_temperature)}°`;
+        $('hero-updated').textContent = `Київ: ${cur.time ? cur.time.slice(11, 16) : '--:--'}`;
 
         const badges = [];
-        badges.push(`<span class="status-pill info">💧 Осадки: ${precipProb ?? 0}%</span>`);
+        badges.push(`<span class="status-pill info">💧 Опади: ${precipProb ?? 0}%</span>`);
         if (fog.level === 'high') {
           badges.push(`<span class="status-pill danger">🌫 ${fog.short}${visMeters ? ' (' + formatVisibility(visMeters) + ')' : ''}</span>`);
         } else if (fog.level === 'med') {
           badges.push(`<span class="status-pill warn">🌫 ${fog.short}</span>`);
         } else {
-          badges.push(`<span class="status-pill">👁 Видимость: ${visMeters ? formatVisibility(visMeters) : 'Хорошая'}</span>`);
+          badges.push(`<span class="status-pill">👁 Видимість: ${visMeters ? formatVisibility(visMeters) : 'Хороша'}</span>`);
         }
         if (cur.wind_gusts_10m >= 12) {
-          badges.push(`<span class="status-pill warn">💨 Порывы до ${formatWindSpeed(cur.wind_gusts_10m)}</span>`);
+          badges.push(`<span class="status-pill warn">💨 Пориви до ${formatWindSpeed(cur.wind_gusts_10m)}</span>`);
         }
         if (cur.temperature_2m <= 0) {
-          badges.push(`<span class="status-pill info">❄ Возможен гололёд</span>`);
+          badges.push(`<span class="status-pill info">❄ Можлива ожеледиця</span>`);
         }
         $('hero-badges').innerHTML = badges.join('');
 
@@ -1932,46 +1568,46 @@
 
         const metrics = [
           {
-            lbl: 'Ветер',
+            lbl: 'Вітер',
             val: `${renderWindArrowSvg(cur.wind_direction_10m)} ${formatWindSpeed(cur.wind_speed_10m)}`,
-            sub: `${windDirCode} (${Math.round(cur.wind_direction_10m)}°) • ${beaufort} • порывы ${formatWindSpeed(cur.wind_gusts_10m)}`
+            sub: `${windDirCode} (${Math.round(cur.wind_direction_10m)}°) • ${beaufort} • пориви ${formatWindSpeed(cur.wind_gusts_10m)}`
           },
           {
-            lbl: 'Влажность / Роса',
+            lbl: 'Вологість / Роса',
             val: `${cur.relative_humidity_2m}%`,
-            sub: dewPoint !== null ? `Точка росы: ${Math.round(dewPoint)}°C` : 'Относительная'
+            sub: dewPoint !== null ? `Точка роси: ${Math.round(dewPoint)}°C` : 'Відносна'
           },
           {
-            lbl: 'Давление',
+            lbl: 'Тиск',
             val: formatPressure(cur.pressure_msl),
-            sub: state.metricMode === 'ms_mm'
-              ? `${Math.round(cur.pressure_msl)} гПа`
-              : `${Math.round(cur.pressure_msl * 0.750062)} мм рт.ст.`
+            sub: state.metricMode === 'kmh_hpa'
+              ? `${Math.round(cur.pressure_msl * 0.750062)} мм рт.ст.`
+              : `${Math.round(cur.pressure_msl)} гПа`
           },
           {
-            lbl: 'Туман / Видимость',
+            lbl: 'Туман / Видимість',
             val: fog.short,
-            sub: visMeters ? `Видимость: ${formatVisibility(visMeters)}` : fog.full
+            sub: visMeters ? `Видимість: ${formatVisibility(visMeters)}` : fog.full
           },
           {
-            lbl: 'Облачность',
+            lbl: 'Хмарність',
             val: `${cur.cloud_cover}%`,
-            sub: cur.precipitation > 0 ? `Сейчас осадки: ${cur.precipitation} мм` : 'Осадков сейчас нет'
+            sub: cur.precipitation > 0 ? `Зараз опади: ${cur.precipitation} мм` : 'Опадів зараз немає'
           },
           {
-            lbl: 'УФ-индекс',
+            lbl: 'УФ-індекс',
             val: getUvLabel(uvNow),
-            sub: `Макс сегодня: ${d.uv_index_max ? d.uv_index_max[0] : '--'}`
+            sub: `Макс сьогодні: ${d.uv_index_max ? d.uv_index_max[0] : '--'}`
           },
           {
-            lbl: 'Световой день',
+            lbl: 'Світловий день',
             val: formatDuration(d.daylight_duration ? d.daylight_duration[0] : 0),
-            sub: `Солнце: ${formatDuration(d.sunshine_duration ? d.sunshine_duration[0] : 0)}`
+            sub: `Сонце: ${formatDuration(d.sunshine_duration ? d.sunshine_duration[0] : 0)}`
           },
           {
-            lbl: 'Воздух (AQI)',
-            val: aqiCur ? getAqiLabel(aqiCur.european_aqi) : 'Нет данных',
-            sub: aqiCur ? `PM2.5: ${aqiCur.pm2_5} • PM10: ${aqiCur.pm10}` : 'Евроиндекс'
+            lbl: 'Повітря (AQI)',
+            val: aqiCur ? getAqiLabel(aqiCur.european_aqi) : 'Немає даних',
+            sub: aqiCur ? `PM2.5: ${aqiCur.pm2_5} • PM10: ${aqiCur.pm10}` : 'Євроіндекс'
           }
         ];
 
@@ -1989,23 +1625,26 @@
         const ssTime = ssIso ? ssIso.slice(11, 16) : '--:--';
 
         let progress = 0.5;
-        let sunStatus = 'Световой день';
-        if (srIso && ssIso) {
-          const kp = getKyivParts(new Date());
-          const toMins = (iso) => parseInt(iso.slice(11, 13), 10) * 60 + parseInt(iso.slice(14, 16), 10);
+        let sunStatus = 'Світловий день';
+        if (srIso && ssIso && cur.time) {
+          const toMins = (iso) => {
+            const hh = parseInt(iso.slice(11, 13), 10);
+            const mm = parseInt(iso.slice(14, 16), 10);
+            return hh * 60 + mm;
+          };
           const mSr = toMins(srIso);
           const mSs = toMins(ssIso);
-          const mNow = kp.hour * 60 + kp.minute;
+          const mNow = toMins(cur.time);
           if (mNow <= mSr) {
             progress = 0;
-            sunStatus = `До восхода ${Math.floor((mSr - mNow) / 60)}ч ${(mSr - mNow) % 60}м`;
+            sunStatus = `До сходу ${Math.floor((mSr - mNow) / 60)}год ${(mSr - mNow) % 60}хв`;
           } else if (mNow >= mSs) {
             progress = 1;
-            sunStatus = 'Солнце зашло';
+            sunStatus = 'Сонце зайшло';
           } else {
             progress = (mNow - mSr) / Math.max(1, mSs - mSr);
             const left = mSs - mNow;
-            sunStatus = `До заката ${Math.floor(left / 60)}ч ${left % 60}м`;
+            sunStatus = `До заходу ${Math.floor(left / 60)}год ${left % 60}хв`;
           }
         }
 
@@ -2015,7 +1654,7 @@
 
         $('hero-sun-arc').innerHTML = `
           <div class="sun-end">
-            <span class="sun-end-lbl">🌅 Восход</span>
+            <span class="sun-end-lbl">🌅 Схід</span>
             <span class="sun-end-val">${srTime}</span>
           </div>
           <div class="sun-arc-center">
@@ -2030,12 +1669,13 @@
             <span style="font-size:11px; color:var(--text-muted,#8d99ab);">${sunStatus}</span>
           </div>
           <div class="sun-end right">
-            <span class="sun-end-lbl">🌇 Закат</span>
+            <span class="sun-end-lbl">🌇 Захід</span>
             <span class="sun-end-val">${ssTime}</span>
           </div>
         `;
       }
 
+      /* ================= Відображення Погодинної / 5 днів / 10 днів ================= */
       function renderRangeViews() {
         document.querySelectorAll('.range-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.range === state.range);
@@ -2060,48 +1700,34 @@
 
         $('hourly-day-pills').innerHTML = d.time.map((dateStr, idx) => {
           const hd = formatHumanDay(dateStr, idx);
-          const lbl = idx === 0 ? `С текущего часа` : `${hd.title}, ${hd.sub}`;
-          return `<button type="button" class="w-btn day-pill ${idx === state.selectedDayIndex ? 'active' : ''}" data-day-idx="${idx}">${lbl}</button>`;
+          return `<button type="button" class="w-btn day-pill ${idx === state.selectedDayIndex ? 'active' : ''}" data-day-idx="${idx}">${hd.title}, ${hd.sub}</button>`;
         }).join('');
 
         $('hourly-day-pills').querySelectorAll('.day-pill').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.selectedDayIndex = parseInt(btn.dataset.dayIdx, 10);
-            if (state.viewStyle === 'widget') renderWidgetCard();
             renderHourlyView();
           });
         });
 
         const selectedDate = d.time[state.selectedDayIndex];
-        const currentHourPrefix = getKyivCurrentHourIso();
+        const currentHourPrefix = weatherData.current.time ? weatherData.current.time.slice(0, 13) : '';
         const srTime = d.sunrise[state.selectedDayIndex] ? d.sunrise[state.selectedDayIndex].slice(11, 16) : '--:--';
         const ssTime = d.sunset[state.selectedDayIndex] ? d.sunset[state.selectedDayIndex].slice(11, 16) : '--:--';
 
         const hourIndices = [];
-        if (state.selectedDayIndex === 0) {
-          let startIdx = h.time.findIndex((t) => t.slice(0, 13) >= currentHourPrefix);
-          if (startIdx < 0) startIdx = 0;
-          const endIdx = Math.min(h.time.length, startIdx + 24);
-          for (let i = startIdx; i < endIdx; i++) hourIndices.push(i);
-          $('hourly-list-heading').textContent = `ПОЧАСОВАЯ СВОДКА (24 Ч. С ${h.time[startIdx].slice(11, 16)})`;
-        } else {
-          h.time.forEach((t, idx) => {
-            if (t.startsWith(selectedDate)) hourIndices.push(idx);
-          });
-          const hd = formatHumanDay(selectedDate, state.selectedDayIndex);
-          $('hourly-list-heading').textContent = `ПОЧАСОВАЯ: ${hd.title.toUpperCase()}, ${hd.sub.toUpperCase()}`;
-        }
+        h.time.forEach((t, idx) => {
+          if (t.startsWith(selectedDate)) hourIndices.push(idx);
+        });
 
         $('chart-day-summary').textContent = `🌅 ${srTime} • 🌇 ${ssTime}`;
-        $('hourly-count-lbl').textContent = `${hourIndices.length} ч.`;
+        $('hourly-count-lbl').textContent = `${hourIndices.length} год.`;
 
         renderHourlyChart(hourIndices);
 
         const rowsHtml = hourIndices.map((idx) => {
-          const iso = h.time[idx];
-          const timeStr = iso.slice(11, 16);
-          const isNow = iso.startsWith(currentHourPrefix);
-          const isNextDay = state.selectedDayIndex === 0 && !iso.startsWith(selectedDate);
+          const timeStr = h.time[idx].slice(11, 16);
+          const isNow = h.time[idx].startsWith(currentHourPrefix);
           const temp = h.temperature_2m[idx];
           const appTemp = h.apparent_temperature[idx];
           const code = h.weather_code[idx];
@@ -2127,15 +1753,11 @@
           let precipDetail = `${pProb}%`;
           if (precipMm > 0) precipDetail += ` (${precipMm.toFixed(1)} мм)`;
 
-          let timeSub = '';
-          if (isNow) timeSub = '<div style="font-size:9px;color:var(--accent,#007aff);font-weight:800;">СЕЙЧАС</div>';
-          else if (isNextDay) timeSub = '<div style="font-size:9px;color:var(--text-muted,#8d99ab);">завтра</div>';
-
           return `
             <div class="hour-row ${isNow ? 'is-now' : ''}" data-hour-row>
               <div class="hour-main">
-                <div class="hour-time">${timeStr}${timeSub}</div>
-                <div class="hour-icon">${renderWeatherSvg(code, isDay, 30)}</div>
+                <div class="hour-time">${timeStr}${isNow ? '<div style="font-size:9px;color:var(--accent,#007aff);">ЗАРАЗ</div>' : ''}</div>
+                <div class="hour-icon">${renderWeatherSvg(code, isDay, 28)}</div>
                 <div class="hour-desc-col">
                   <div class="hour-cond">${wmo.text}</div>
                   <div class="hour-sub-tags">
@@ -2144,39 +1766,39 @@
                     <span>💦 ${hum}%</span>
                   </div>
                 </div>
-                <div class="hour-wind-col" title="Откуда дует: ${windCode} (${Math.round(windDir)}°)">
+                <div class="hour-wind-col" title="Звідки дме: ${windCode} (${Math.round(windDir)}°)">
                   ${renderWindArrowSvg(windDir)}
                   <span>${windCode} ${formatWindSpeed(windSp)}</span>
                 </div>
                 <div class="hour-temp-col">
                   <div class="hour-temp-val">${Math.round(temp)}°</div>
-                  <div style="font-size:10.5px; color:var(--text-muted,#8d99ab);">ощ ${Math.round(appTemp)}°</div>
+                  <div style="font-size:10.5px; color:var(--text-muted,#8d99ab);">відч ${Math.round(appTemp)}°</div>
                 </div>
               </div>
 
               <div class="hour-details">
                 <div class="detail-kv">
-                  <span class="detail-k">Осадки (вероятность / объём)</span>
-                  <span class="detail-v">${pProb}% • Дождь ${rainMm.toFixed(1)} мм • Снег ${snowCm.toFixed(1)} см</span>
+                  <span class="detail-k">Опади (імовірність / обсяг)</span>
+                  <span class="detail-v">${pProb}% • Дощ ${rainMm.toFixed(1)} мм • Сніг ${snowCm.toFixed(1)} см</span>
                 </div>
                 <div class="detail-kv">
-                  <span class="detail-k">Туман и видимость</span>
+                  <span class="detail-k">Туман і видимість</span>
                   <span class="detail-v">${fog.full}${vis ? ` (${formatVisibility(vis)})` : ''}</span>
                 </div>
                 <div class="detail-kv">
-                  <span class="detail-k">Ветер и порывы</span>
-                  <span class="detail-v">${windCode} (${Math.round(windDir)}°) ${formatWindSpeed(windSp)} • порывы ${formatWindSpeed(windGust)} (${getBeaufortText(windSp)})</span>
+                  <span class="detail-k">Вітер і пориви</span>
+                  <span class="detail-v">${windCode} (${Math.round(windDir)}°) ${formatWindSpeed(windSp)} • пориви ${formatWindSpeed(windGust)} (${getBeaufortText(windSp)})</span>
                 </div>
                 <div class="detail-kv">
-                  <span class="detail-k">Влажность / Точка росы</span>
+                  <span class="detail-k">Вологість / Точка роси</span>
                   <span class="detail-v">${hum}% / ${dew !== null ? Math.round(dew) + '°C' : '—'}</span>
                 </div>
                 <div class="detail-kv">
-                  <span class="detail-k">Давление / Облачность</span>
-                  <span class="detail-v">${formatPressure(press)} • Облака ${clouds}%</span>
+                  <span class="detail-k">Тиск / Хмарність</span>
+                  <span class="detail-v">${formatPressure(press)} • Хмари ${clouds}%</span>
                 </div>
                 <div class="detail-kv">
-                  <span class="detail-k">УФ / Солнце</span>
+                  <span class="detail-k">УФ / Сонце</span>
                   <span class="detail-v">УФ ${uv !== null ? uv.toFixed(1) : '—'} • 🌅${srTime} 🌇${ssTime}</span>
                 </div>
               </div>
@@ -2255,7 +1877,7 @@
       function renderDailyView(daysCount) {
         const d = weatherData.daily;
         const count = Math.min(daysCount, d.time.length);
-        $('daily-section-title').textContent = `ПРОГНОЗ НА ${count} ДНЕЙ`;
+        $('daily-section-title').textContent = `ПРОГНОЗ НА ${count} ДНІВ`;
 
         const sliceMins = d.temperature_2m_min.slice(0, count);
         const sliceMaxs = d.temperature_2m_max.slice(0, count);
@@ -2291,7 +1913,7 @@
                   <span class="day-name">${hd.title}</span>
                   <span class="day-date">${hd.sub}</span>
                 </div>
-                <div style="display:flex; justify-content:center;">${renderWeatherSvg(code, 1, 30)}</div>
+                <div style="display:flex; justify-content:center;">${renderWeatherSvg(code, 1, 28)}</div>
                 <div class="day-precip">${pProb > 0 ? '💧 ' + pProb + '%' : '—'}</div>
                 <div class="day-temp-bar-wrap">
                   <span class="day-tmin">${Math.round(tMin)}°</span>
@@ -2306,31 +1928,31 @@
                 <div style="font-size:12.5px; font-weight:700;">${wmo.text}</div>
                 <div class="day-details-grid">
                   <div class="detail-kv">
-                    <span class="detail-k">Ощущается (мин / макс)</span>
+                    <span class="detail-k">Відчувається (мін / макс)</span>
                     <span class="detail-v">${Math.round(d.apparent_temperature_min[i])}° / ${Math.round(d.apparent_temperature_max[i])}°</span>
                   </div>
                   <div class="detail-kv">
-                    <span class="detail-k">Осадки за день</span>
-                    <span class="detail-v">${pProb}% • ${pSum.toFixed(1)} мм (${pHours} ч)</span>
+                    <span class="detail-k">Опади за день</span>
+                    <span class="detail-v">${pProb}% • ${pSum.toFixed(1)} мм (${pHours} год)</span>
                   </div>
                   <div class="detail-kv">
-                    <span class="detail-k">Ветер (макс / порывы)</span>
+                    <span class="detail-k">Вітер (макс / пориви)</span>
                     <span class="detail-v">${formatWindDir(windDom)} ${formatWindSpeed(windMax)} / ${formatWindSpeed(gustMax)}</span>
                   </div>
                   <div class="detail-kv">
-                    <span class="detail-k">Восход / Закат</span>
+                    <span class="detail-k">Схід / Захід</span>
                     <span class="detail-v">🌅 ${sr} • 🌇 ${ss}</span>
                   </div>
                   <div class="detail-kv">
-                    <span class="detail-k">Световой день</span>
+                    <span class="detail-k">Світловий день</span>
                     <span class="detail-v">${formatDuration(d.daylight_duration[i])}</span>
                   </div>
                   <div class="detail-kv">
-                    <span class="detail-k">Макс. УФ-индекс</span>
+                    <span class="detail-k">Макс. УФ-індекс</span>
                     <span class="detail-v">${uvMax}</span>
                   </div>
                 </div>
-                <button type="button" class="w-btn primary" data-jump-hourly="${i}" style="align-self:flex-start;">Почасовой прогноз на ${hd.sub} →</button>
+                <button type="button" class="w-btn primary" data-jump-hourly="${i}" style="align-self:flex-start;">Погодинний прогноз на ${hd.sub} →</button>
               </div>
             </div>
           `;
@@ -2351,12 +1973,12 @@
             state.selectedDayIndex = parseInt(btn.dataset.jumpHourly, 10);
             state.range = 'hourly';
             saveSaved('range', 'hourly');
-            if (state.viewStyle === 'widget') renderWidgetCard();
             renderRangeViews();
           });
         });
       }
-      
+
+      /* ================= Вибір та пошук міста (виключно Україна) ================= */
       function renderFavoritesBar() {
         $('fav-cities-bar').innerHTML = state.favorites.map((c) => {
           const isCur = c.name === state.city.name && Math.abs(c.lat - state.city.lat) < 0.05;
@@ -2398,7 +2020,7 @@
 
       function renderCityList(list) {
         if (!list.length) {
-          $('city-results-list').innerHTML = `<div class="loading-banner">В пределах Украины ничего не найдено. Попробуйте уточнить название.</div>`;
+          $('city-results-list').innerHTML = `<div class="loading-banner">У межах України нічого не знайдено. Спробуйте уточнити назву.</div>`;
           return;
         }
         $('city-results-list').innerHTML = list.map((c, idx) => {
@@ -2407,9 +2029,9 @@
             <div class="city-option" data-city-idx="${idx}">
               <div style="min-width:0; flex:1;">
                 <div class="city-opt-title">${c.name}</div>
-                <div class="city-opt-region">${c.region || 'Украина'} • ${c.lat.toFixed(2)}°N, ${c.lon.toFixed(2)}°E</div>
+                <div class="city-opt-region">${c.region || 'Україна'} • ${c.lat.toFixed(2)}°N, ${c.lon.toFixed(2)}°E</div>
               </div>
-              <button type="button" class="fav-star-btn ${fav ? 'is-fav' : ''}" data-star-idx="${idx}" title="В избранное">${fav ? '★' : '☆'}</button>
+              <button type="button" class="fav-star-btn ${fav ? 'is-fav' : ''}" data-star-idx="${idx}" title="До обраних">${fav ? '★' : '☆'}</button>
             </div>
           `;
         }).join('');
@@ -2433,7 +2055,7 @@
       async function searchUkrainianCities(query) {
         const q = query.trim();
         if (!q) {
-          $('city-search-hint').textContent = 'Популярные города Украины:';
+          $('city-search-hint').textContent = 'Популярні міста України:';
           renderCityList(PRESET_CITIES);
           return;
         }
@@ -2443,17 +2065,16 @@
           (c.region && c.region.toLowerCase().includes(q.toLowerCase()))
         );
 
-        $('city-search-hint').textContent = 'Поиск населённых пунктов Украины...';
+        $('city-search-hint').textContent = 'Пошук населених пунктів України...';
 
         try {
-          const langs = /[іїєґ]/i.test(q) ? ['uk', 'ru'] : ['ru', 'uk'];
-          const url1 = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=15&language=${langs[0]}&format=json&countryCode=UA`;
+          const url1 = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=15&language=uk&format=json&countryCode=UA`;
           const res1 = await fetch(url1);
           const data1 = res1.ok ? await res1.json() : {};
           let results = (data1.results || []).filter((r) => r.country_code === 'UA');
 
           if (results.length < 3) {
-            const url2 = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=${langs[1]}&format=json&countryCode=UA`;
+            const url2 = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=ru&format=json&countryCode=UA`;
             const res2 = await fetch(url2);
             const data2 = res2.ok ? await res2.json() : {};
             const extra = (data2.results || []).filter((r) => r.country_code === 'UA');
@@ -2464,7 +2085,7 @@
           const mapped = results.map((r) => ({
             id: 'geo_' + r.id,
             name: r.name,
-            region: [r.admin1, r.admin2].filter(Boolean).join(', ') || 'Украина',
+            region: [r.admin1, r.admin2].filter(Boolean).join(', ') || 'Україна',
             lat: r.latitude,
             lon: r.longitude
           }));
@@ -2476,14 +2097,15 @@
             }
           });
 
-          $('city-search-hint').textContent = `Найдено в Украине: ${merged.length}`;
+          $('city-search-hint').textContent = `Знайдено в Україні: ${merged.length}`;
           renderCityList(merged);
         } catch (err) {
-          $('city-search-hint').textContent = 'Офлайн-поиск по справочнику Украины:';
+          $('city-search-hint').textContent = 'Офлайн-пошук за довідником України:';
           renderCityList(localMatches);
         }
       }
-
+      
+      /* ================= АСТРОНОМІЧНИЙ РОЗРАХУНОК (SunCalc / Meeus) ДЛЯ ФАЗ МІСЯЦЯ ================= */
       const RAD = Math.PI / 180;
       const DAY_MS = 86400000;
       const J1970 = 2440588;
@@ -2566,6 +2188,12 @@
           const h1 = altFn(midnightMs + i * 3600000, lat, lng) - hc;
           const h2 = altFn(midnightMs + (i + 1) * 3600000, lat, lng) - hc;
 
+          const altDeg1 = (h1 + hc) / RAD;
+          if (altDeg1 > maxAlt) {
+            maxAlt = altDeg1;
+            transitMs = midnightMs + i * 3600000;
+          }
+
           const a = (h0 + h2) / 2 - h1;
           const b = (h2 - h0) / 2;
           const xe = -b / (2 * a);
@@ -2614,14 +2242,14 @@
       }
 
       function getMoonPhaseInfo(phase) {
-        if (phase < 0.025 || phase >= 0.975) return { name: 'Новолуние', short: 'Новолуние' };
-        if (phase < 0.225) return { name: 'Растущий серп (Молодая луна)', short: 'Растущий серп' };
-        if (phase < 0.275) return { name: 'Первая четверть', short: 'Первая четверть' };
-        if (phase < 0.475) return { name: 'Растущая луна', short: 'Растущая луна' };
-        if (phase < 0.525) return { name: 'Полнолуние', short: 'Полнолуние' };
-        if (phase < 0.725) return { name: 'Убывающая луна', short: 'Убывающая луна' };
-        if (phase < 0.775) return { name: 'Последняя четверть', short: 'Последняя четверть' };
-        return { name: 'Убывающий серп (Старая луна)', short: 'Убывающий серп' };
+        if (phase < 0.025 || phase >= 0.975) return { name: 'Молодик', short: 'Молодик' };
+        if (phase < 0.225) return { name: 'Зростаючий серп (Молодий місяць)', short: 'Зростаючий серп' };
+        if (phase < 0.275) return { name: 'Перша чверть', short: 'Перша чверть' };
+        if (phase < 0.475) return { name: 'Зростаючий Місяць', short: 'Зростаючий Місяць' };
+        if (phase < 0.525) return { name: 'Повня', short: 'Повня' };
+        if (phase < 0.725) return { name: 'Спадний Місяць', short: 'Спадний Місяць' };
+        if (phase < 0.775) return { name: 'Остання чверть', short: 'Остання чверть' };
+        return { name: 'Спадний серп (Старий місяць)', short: 'Спадний серп' };
       }
 
       function renderMoonSvg(phase, size = 100) {
@@ -2688,10 +2316,11 @@
         return null;
       }
 
+      /* ================= Відображення вкладки ФАЗИ МІСЯЦЯ ================= */
       function getActiveMoonLocation() {
         if (state.moonCustomCoords) {
           return {
-            name: 'Выбранные координаты',
+            name: 'Обрані координати',
             lat: state.moonCustomCoords.lat,
             lon: state.moonCustomCoords.lon
           };
@@ -2710,7 +2339,7 @@
 
       function renderMoonTab() {
         const loc = getActiveMoonLocation();
-        $('moon-coords-display').textContent = `Координаты: ${loc.lat.toFixed(4)}° N, ${loc.lon.toFixed(4)}° E • Europe/Kyiv`;
+        $('moon-coords-display').textContent = `Координати: ${loc.lat.toFixed(4)}° N, ${loc.lon.toFixed(4)}° E • Europe/Kyiv`;
         $('inp-moon-date').value = state.moonDateStr;
 
         const midnightMs = getKyivMidnightMs(state.moonDateStr);
@@ -2721,12 +2350,12 @@
 
         $('moon-hero-svg').innerHTML = renderMoonSvg(illum.phase, 102);
         $('moon-phase-name').textContent = pInfo.name;
-        $('moon-illum-text').textContent = `Освещённость: ${Math.round(illum.fraction * 100)}%`;
-        $('moon-age-text').textContent = `Возраст Луны: ${ageDays.toFixed(1)} сут. (${Math.round(illum.phase * 100)}% цикла)`;
-        $('moon-dist-text').textContent = `Расстояние до Земли: ${Math.round(illum.dist).toLocaleString('ru-RU')} км`;
+        $('moon-illum-text').textContent = `Освітленість: ${Math.round(illum.fraction * 100)}%`;
+        $('moon-age-text').textContent = `Вік Місяця: ${ageDays.toFixed(1)} діб (${Math.round(illum.phase * 100)}% циклу)`;
+        $('moon-dist-text').textContent = `Відстань до Землі: ${Math.round(illum.dist).toLocaleString('uk-UA')} км`;
 
         const [y, m, d] = state.moonDateStr.split('-').map(Number);
-        const dateLabel = new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+        const dateLabel = new Intl.DateTimeFormat('uk-UA', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
           .format(new Date(Date.UTC(y, m - 1, d, 12, 0, 0)));
         $('moon-date-label').textContent = `${dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)} • ${loc.name}`;
 
@@ -2735,39 +2364,44 @@
 
         const moonRiseStr = moonTimes.riseMs
           ? formatKyivTime(moonTimes.riseMs)
-          : (moonTimes.alwaysUp ? 'Над горизонтом' : 'Не восходит в эти сутки');
+          : (moonTimes.alwaysUp ? 'Над горизонтом' : 'Не сходить у цю добу');
         const moonSetStr = moonTimes.setMs
           ? formatKyivTime(moonTimes.setMs)
-          : (moonTimes.alwaysDown ? 'Под горизонтом' : 'Не заходит в эти сутки');
+          : (moonTimes.alwaysDown ? 'Під горизонтом' : 'Не заходить у цю добу');
 
         $('moon-rise-set-grid').innerHTML = `
           <div class="neu-inset-box metric-cell">
-            <div class="metric-lbl">🌒 Восход Луны</div>
+            <div class="metric-lbl">🌒 Схід Місяця</div>
             <div class="metric-val">${moonRiseStr}</div>
-            <div class="metric-sub">Макс. высота: ${moonTimes.maxAltDeg.toFixed(1)}° в ${formatKyivTime(moonTimes.transitMs)}</div>
+            <div class="metric-sub">Макс. висота: ${moonTimes.maxAltDeg.toFixed(1)}° о ${formatKyivTime(moonTimes.transitMs)}</div>
           </div>
           <div class="neu-inset-box metric-cell">
-            <div class="metric-lbl">🌘 Закат Луны</div>
+            <div class="metric-lbl">🌘 Захід Місяця</div>
             <div class="metric-val">${moonSetStr}</div>
-            <div class="metric-sub">Расчёт по широте ${loc.lat.toFixed(2)}°</div>
+            <div class="metric-sub">Розрахунок за широтою ${loc.lat.toFixed(2)}°</div>
           </div>
           <div class="neu-inset-box metric-cell">
-            <div class="metric-lbl">🌅 Восход Солнца</div>
+            <div class="metric-lbl">🌅 Схід Сонця</div>
             <div class="metric-val">${formatKyivTime(sunTimes.riseMs)}</div>
-            <div class="metric-sub">Полдень: ${formatKyivTime(sunTimes.transitMs)}</div>
+            <div class="metric-sub">Полудень: ${formatKyivTime(sunTimes.transitMs)}</div>
           </div>
           <div class="neu-inset-box metric-cell">
-            <div class="metric-lbl">🌇 Закат Солнца</div>
+            <div class="metric-lbl">🌇 Захід Сонця</div>
             <div class="metric-val">${formatKyivTime(sunTimes.setMs)}</div>
-            <div class="metric-sub">Макс. высота: ${sunTimes.maxAltDeg.toFixed(1)}°</div>
+            <div class="metric-sub">Макс. висота: ${sunTimes.maxAltDeg.toFixed(1)}°</div>
           </div>
         `;
 
+        const nextNew = findNextPhaseMs(noonMs, 0);
+        const nextFirstQ = findNextPhaseMs(noonMs, 0.25);
+        const nextFull = findNextPhaseMs(noonMs, 0.5);
+        const nextLastQ = findNextPhaseMs(noonMs, 0.75);
+
         const nextList = [
-          { icon: '🌑', label: 'Новолуние', ms: findNextPhaseMs(noonMs, 0) },
-          { icon: '🌓', label: 'Первая четверть', ms: findNextPhaseMs(noonMs, 0.25) },
-          { icon: '🌕', label: 'Полнолуние', ms: findNextPhaseMs(noonMs, 0.5) },
-          { icon: '🌗', label: 'Последняя четверть', ms: findNextPhaseMs(noonMs, 0.75) }
+          { icon: '🌑', label: 'Молодик', ms: nextNew },
+          { icon: '🌓', label: 'Перша чверть', ms: nextFirstQ },
+          { icon: '🌕', label: 'Повня', ms: nextFull },
+          { icon: '🌗', label: 'Остання чверть', ms: nextLastQ }
         ].sort((a, b) => (a.ms || 0) - (b.ms || 0));
 
         $('moon-next-phases-grid').innerHTML = nextList.map((np) => `
@@ -2796,7 +2430,7 @@
               <div>${renderMoonSvg(il.phase, 28)}</div>
               <div style="min-width:0;">
                 <div style="font-weight:700; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ph.short}</div>
-                <div style="font-size:11px; color:var(--accent,#007aff); font-weight:600;">${Math.round(il.fraction * 100)}% • ${(il.phase * SYNODIC_MONTH).toFixed(0)} л.д.</div>
+                <div style="font-size:11px; color:var(--accent,#007aff); font-weight:600;">${Math.round(il.fraction * 100)}% • ${(il.phase * SYNODIC_MONTH).toFixed(0)} м.д.</div>
               </div>
               <div class="moon-cal-times">
                 <div>↑ ${mt.riseMs ? formatKyivTime(mt.riseMs) : '—'}</div>
@@ -2814,6 +2448,7 @@
         });
       }
 
+      /* ================= Прив'язка подій ================= */
       function switchMainTab(tab) {
         state.activeMainTab = tab;
         saveSaved('activeMainTab', tab);
@@ -2826,16 +2461,7 @@
       }
 
       function updateUnitsButtonLabel() {
-        const labels = { ms_hpa: 'м/с • гПа', ms_mm: 'м/с • мм', kmh_hpa: 'км/ч • гПа' };
-        $('btn-toggle-units').textContent = labels[state.metricMode] || 'м/с • гПа';
-      }
-
-      function openCityModal() {
-        $('inp-city-search').value = '';
-        $('city-search-hint').textContent = 'Популярные города Украины:';
-        renderCityList(PRESET_CITIES);
-        $('city-modal').classList.add('open');
-        setTimeout(() => $('inp-city-search').focus(), 60);
+        $('btn-toggle-units').textContent = state.metricMode === 'kmh_hpa' ? 'км/год • гПа' : 'м/с • мм';
       }
 
       function bindEvents() {
@@ -2847,34 +2473,25 @@
           btn.addEventListener('click', () => {
             state.range = btn.dataset.range;
             saveSaved('range', state.range);
-            if (state.viewStyle === 'widget') renderWidgetCard();
             renderRangeViews();
           });
         });
 
-        $('btn-toggle-view-style').addEventListener('click', () => {
-          state.viewStyle = state.viewStyle === 'widget' ? 'standard' : 'widget';
-          saveSaved('viewStyle', state.viewStyle);
-          renderAllWeather();
-        });
-
-        $('btn-widget-bg').addEventListener('click', () => {
-          state.widgetBg = state.widgetBg === 'theme' ? 'stars' : 'theme';
-          saveSaved('widgetBg', state.widgetBg);
-          if (weatherData) renderWidgetCard();
-        });
-
-        $('widget-city-title').addEventListener('click', openCityModal);
-        $('btn-open-city-modal').addEventListener('click', openCityModal);
         $('btn-refresh-weather').addEventListener('click', fetchWeather);
 
         $('btn-toggle-units').addEventListener('click', () => {
-          const order = ['ms_hpa', 'ms_mm', 'kmh_hpa'];
-          const idx = order.indexOf(state.metricMode);
-          state.metricMode = order[(idx + 1) % order.length];
+          state.metricMode = state.metricMode === 'ms_mm' ? 'kmh_hpa' : 'ms_mm';
           saveSaved('metricMode', state.metricMode);
           updateUnitsButtonLabel();
           renderAllWeather();
+        });
+
+        $('btn-open-city-modal').addEventListener('click', () => {
+          $('inp-city-search').value = '';
+          $('city-search-hint').textContent = 'Популярні міста України:';
+          renderCityList(PRESET_CITIES);
+          $('city-modal').classList.add('open');
+          setTimeout(() => $('inp-city-search').focus(), 60);
         });
 
         $('btn-close-city-modal').addEventListener('click', () => $('city-modal').classList.remove('open'));
@@ -2923,7 +2540,7 @@
           const lat = parseFloat($('inp-moon-lat').value);
           const lon = parseFloat($('inp-moon-lon').value);
           if (isNaN(lat) || isNaN(lon) || lat < 44 || lat > 53 || lon < 21 || lon > 41) {
-            alert('Введите координаты в пределах Украины: широта 44..53, долгота 21..41');
+            alert('Введіть координати в межах України: широта 44..53, довгота 21..41');
             return;
           }
           state.moonCustomCoords = { lat, lon };
@@ -2954,17 +2571,14 @@
         });
       }
 
+      /* ================= Ініціалізація ================= */
       initMoonOblastSelect();
       updateUnitsButtonLabel();
-      applyViewStyleVisibility();
       renderFavoritesBar();
       bindEvents();
       switchMainTab(state.activeMainTab);
       fetchWeather();
       renderMoonTab();
-      setInterval(() => {
-        if (state.viewStyle === 'widget' && weatherData) updateWidgetClock();
-      }, 15000);
     })();
   </script>
 </body>
