@@ -1116,6 +1116,22 @@
       .widget-header { padding: 6px 10px; }
       .settings-tabs { grid-template-columns: repeat(2, 1fr); }
     }
+    /* Водяной знак БЛiК в нижнем левом углу */
+    .watermark-blik {
+      position: fixed;
+      left: max(14px, env(safe-area-inset-left));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 50;
+      font-family: var(--font-family);
+      font-size: clamp(13px, 2.4vw, 18px);
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      opacity: 0.45;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -1418,6 +1434,9 @@
       <div class="settings-body" id="settings-body-content"></div>
     </div>
   </div>
+
+<!-- Водяной знак -->
+  <div class="watermark-blik" aria-hidden="true">БЛiК</div>
 
   <script>
     (() => {
